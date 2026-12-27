@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAMTO · Politique de confidentialité</title>
+<style>
+:root {
+  --grey: #8E8E93;          /* iOS systemGray, same as the app's splash */
+  --grey-dark: #7A7A80;     /* map blocks, widget shadow */
+  --grey-light: #A4A4A9;    /* map streets */
+  --white: #FFFFFF;
+  --white-soft: rgba(255, 255, 255, 0.84);
+  --rule: rgba(255, 255, 255, 0.38);
+  --hud: rgba(0, 0, 0, 0.28);
+  --watch: #D32F2F;
+  --clear: #2E7D32;
+  --walker: #1976D2;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2.5rem, 1.5rem + 4.4vw, 4.75rem);
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1180px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--grey);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  padding-inline: var(--gutter);
+}
+.wrap { max-width: var(--max); margin-inline: auto; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.05; }
+p { margin: 0; }
+.label {
+  font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--white-soft);
+}
+
+/* Header */
+.top {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding-block: 14px; border-block: 1px solid var(--rule);
+}
+/* Masthead: the app icon and the name, like the app's splash screen */
+.masthead { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: clamp(12px, 2vw, 20px); padding-block: clamp(18px, 3vw, 30px) clamp(14px, 2.2vw, 22px); text-align: center; }
+.app-icon {
+  width: clamp(60px, 9vw, 84px); aspect-ratio: 1; border-radius: 22.5%;
+  background: #000000; color: #FFFFFF; display: grid; place-items: center;
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.55);
+}
+.app-icon svg { width: 80%; height: 80%; }
+.app-icon { position: relative; }
+/* Red recording dot inside the logo's top-right corner */
+.app-icon::after {
+  content: ""; position: absolute; top: 13%; right: 13%; width: 15%; aspect-ratio: 1; border-radius: 50%;
+  background: #FF3B30;
+}
+.masthead h1 { font-size: clamp(40px, 9vw, 80px); font-weight: 800; letter-spacing: 0.06em; line-height: 0.95; text-transform: uppercase; margin-right: -0.06em; }
+.top nav { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; width: 100%; }
+.top nav a { text-decoration: none; font-size: var(--step--1); font-weight: 500; color: var(--white-soft); }
+.top nav a:hover { color: var(--white); }
+@media (max-width: 640px) { .top nav { gap: 8px 18px; } }
+
+
+
+.policy { max-width: 68ch; margin-inline: auto; padding-block: clamp(28px, 5vw, 56px); }
+.policy h2 { font-size: var(--step-3); font-weight: 700; margin-bottom: 12px; }
+.policy h3 { font-size: var(--step-1); font-weight: 700; margin-top: 36px; margin-bottom: 10px; }
+.policy p, .policy li { color: var(--white-soft); }
+.policy p + p { margin-top: 12px; }
+.policy ul { padding-left: 1.2em; margin: 10px 0 0; }
+.policy li + li { margin-top: 6px; }
+.policy strong { color: var(--white); }
+.back { display: inline-block; margin-top: 40px; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--white); }
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cam" viewBox="8 18 84 70">
+      <rect x="14" y="32" width="56" height="24" rx="7" transform="rotate(15 42 44)" fill="currentColor"/>
+      <path d="M81 67 H63 L59 59" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="78" y="48" width="8" height="34" rx="3" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="wrap">
+  <a class="masthead" href="index.html" style="text-decoration:none">
+    <div class="app-icon"><svg aria-hidden="true"><use href="#cam"/></svg></div>
+    <h1>KAMTO</h1>
+  </a>
+
+  <main class="policy">
+    <p class="label">Mise à jour : 27 décembre 2026</p>
+    <h2>Politique de confidentialité</h2>
+    <p>KAMTO vous prévient quand vous êtes dans le champ d'une caméra de vidéosurveillance connue, en France. Cette page explique quelles données l'app utilise, pourquoi, et ce qu'elle n'en fait pas.</p>
+
+    <h3>En bref</h3>
+    <ul>
+      <li><strong>Pas de compte</strong> : l'app s'utilise sans inscription.</li>
+      <li><strong>Le calcul se fait sur votre téléphone.</strong> Le serveur reçoit seulement une zone autour de vous (environ 2 km de côté pour l'app, environ 700 m pour le widget), pour renvoyer les caméras de cette zone, et ne la conserve pas.</li>
+      <li><strong>Pas de publicité, pas de revente, pas de suivi</strong> : aucune donnée n'est vendue ni partagée, et l'app ne contient aucun outil de mesure d'audience.</li>
+    </ul>
+
+    <h3>Votre position</h3>
+    <p>L'app utilise votre position pour savoir si vous êtes à moins de 50 à 150 m d'une caméra connue (75 m par défaut, réglable dans l'app). Ce calcul se fait sur votre téléphone.</p>
+    <p>Pour connaître les caméras autour de vous, l'app envoie à notre serveur les coordonnées d'un carré d'environ 2 km de côté autour de votre position, au moment où vous ouvrez l'app puis chaque fois que vous vous déplacez d'environ 400 m, y compris en arrière-plan si vous l'avez autorisé. Cette zone est centrée sur votre position : elle indique donc à peu près où vous êtes. Le serveur s'en sert uniquement pour répondre avec la liste des caméras de cette zone, puis ne la conserve pas et ne l'associe à aucun identifiant.</p>
+    <p>Si vous autorisez la localisation « Toujours », iOS peut réveiller l'app en arrière-plan quand vous entrez ou sortez de la zone d'une caméra, ou quand vous vous êtes déplacé, afin de mettre à jour la notification et le widget. Vous pouvez à tout moment passer à « Lorsque l'app est active » ou retirer l'accès dans Réglages &gt; Confidentialité &gt; Service de localisation &gt; KAMTO.</p>
+
+    <h3>Notifications et widget</h3>
+    <p>Les notifications « vous êtes dans le champ d'une caméra » sont créées sur votre téléphone. Elles ne passent par aucun serveur.</p>
+    <p>Le widget affiche l'état transmis par l'app. Quand l'app n'a pas donné d'état récent, il le vérifie lui-même : si vous avez autorisé la localisation pour les widgets, il utilise votre position et demande à notre serveur les caméras d'une zone d'environ 700 m de côté autour de vous. Comme pour l'app, cette zone n'est ni conservée ni associée à un identifiant. Seuls l'état « observé » ou « non observé », son heure et vos réglages sont gardés sur votre téléphone, jamais votre position.</p>
+
+    <h3>Carte</h3>
+    <p>Le fond de carte affiché dans l'app est fourni par Apple (Plans). Pour l'afficher, votre iPhone demande à Apple la zone visible à l'écran, selon la politique de confidentialité d'Apple.</p>
+
+    <h3>Données techniques</h3>
+    <p>Comme tout serveur web, le nôtre reçoit l'adresse IP de l'appareil qui l'interroge. Elle sert uniquement à acheminer la réponse et à protéger le service contre les abus. Elle n'est pas associée à votre position et n'est pas conservée au-delà de ce qui est nécessaire à ces fins.</p>
+
+    <h3>Données des caméras</h3>
+    <p>L'app couvre uniquement la France, avec plus de 70 000 caméras recensées. Leurs emplacements proviennent de données ouvertes : OpenStreetMap (© contributeurs OpenStreetMap, licence ODbL), data.gouv.fr et les données ouvertes de villes (Licence Ouverte, et ODbL pour Montpellier). Ils peuvent être incomplets ou décalés de quelques mètres.</p>
+
+    <h3>Vos droits</h3>
+    <p>Conformément au RGPD, vous pouvez nous demander l'accès à vos données, leur rectification ou leur effacement. KAMTO ne conservant aucune donnée personnelle liée à vous sur son serveur, la plupart de ces demandes se résolvent en supprimant l'app. Pour toute question : <strong><a href="mailto:antoinedenton@gmail.com">antoinedenton@gmail.com</a></strong>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+
+    <h3>Enfants</h3>
+    <p>KAMTO ne s'adresse pas spécifiquement aux enfants et ne collecte sciemment aucune donnée les concernant.</p>
+
+    <h3>Modifications</h3>
+    <p>Si cette politique change, la nouvelle version sera publiée sur cette page avec sa date de mise à jour.</p>
+
+    <a class="back" href="index.html">Retour à l'accueil</a>
+  </main>
+
+  <footer>
+    <span>© 2026 KAMTO</span>
+    <span>Données caméras : © contributeurs OpenStreetMap (ODbL), data.gouv.fr et données ouvertes des villes</span>
+  </footer>
+</div>
+</html>

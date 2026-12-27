@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KAMTO</title>
 <style>
-/* Layout: the app's grey splash screen, extended into a page — white type on systemGray, hero pairs the pitch with an iPhone showing the live camera map, its alerts and the red/green widget, white hairline-ruled sections. Single look in every theme. */
+/* Layout: the app's grey splash screen, extended into a page — white type on systemGray, hero pairs the pitch with an iPhone showing the app's observed / not observed screen, its alerts and the red/green widget, white hairline-ruled sections. Single look in every theme. */
 :root {
   --grey: #8E8E93;          /* iOS systemGray, same as the app's splash */
   --grey-dark: #7A7A80;     /* map blocks, widget shadow */
@@ -102,7 +102,6 @@ p { margin: 0; }
   border-radius: 13% / 6%; background: #F3F0EA; container-type: size;
   font-family: var(--font); color: #000000;
 }
-.screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .island { position: absolute; top: 2.4cqw; left: 50%; transform: translateX(-50%); width: 32cqw; height: 9cqw; border-radius: 999px; background: #000000; z-index: 3; }
 .statusbar {
   position: absolute; top: 0; left: 0; right: 0; height: 13cqw; z-index: 2;
@@ -111,39 +110,24 @@ p { margin: 0; }
 }
 .statusbar svg { height: 3.6cqw; width: auto; display: block; }
 .statusbar .icons { display: flex; gap: 1.4cqw; align-items: center; }
-.ctrls { position: absolute; z-index: 2; right: 5cqw; bottom: 9cqw; display: flex; flex-direction: column; gap: 2.6cqw; }
-.ctrl { width: 12.5cqw; height: 10.5cqw; border-radius: 2.8cqw; display: grid; place-items: center; background: rgba(235, 235, 240, 0.9); color: #007AFF; }
-.ctrl.primary { background: #007AFF; color: #FFFFFF; }
-.ctrl svg { width: 5.6cqw; height: 5.6cqw; }
-.maplegend {
-  position: absolute; z-index: 2; left: 4cqw; bottom: 9cqw; display: flex; flex-direction: column; gap: 1.3cqw;
-  padding: 3.2cqw; border-radius: 3.2cqw; font-size: 3.5cqw; line-height: 1.2;
-  background: rgba(250, 250, 250, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+/* The app's single screen: a big red/green disc, observed or not */
+.app-status {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  padding: 26cqw 8cqw 10cqw; text-align: center; background: #FFFFFF;
 }
-.maplegend span { display: flex; align-items: center; gap: 1.8cqw; }
-.maplegend i { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; flex: none; }
+.app-status .gear { position: absolute; top: 14cqw; right: 6cqw; width: 6.4cqw; height: 6.4cqw; color: #007AFF; }
+.app-status .disc {
+  width: 56cqw; aspect-ratio: 1; border-radius: 50%; margin-top: 14cqw;
+  display: grid; place-items: center; background: var(--clear); color: #FFFFFF;
+  box-shadow: 0 0 9cqw rgba(46, 125, 50, 0.4); transition: background-color 0.35s, box-shadow 0.35s;
+}
+.app-status .disc svg { width: 56%; height: 44%; }
+.app-status.in .disc { background: var(--watch); box-shadow: 0 0 9cqw rgba(211, 47, 47, 0.4); }
+.app-status .title { margin-top: 8cqw; font-size: 8.6cqw; font-weight: 700; line-height: 1.1; }
+.app-status .detail { margin-top: 2.4cqw; font-size: 4.2cqw; line-height: 1.35; color: rgba(60, 60, 67, 0.6); }
+.app-status .foot { margin-top: auto; font-size: 3.3cqw; line-height: 1.35; color: rgba(60, 60, 67, 0.6); }
+@media (prefers-reduced-motion: reduce) { .app-status .disc { transition: none; } }
 .homebar { position: absolute; z-index: 3; bottom: 2.4cqw; left: 50%; transform: translateX(-50%); width: 36cqw; height: 1.4cqw; border-radius: 999px; background: #000000; }
-.searchcard {
-  position: absolute; z-index: 2; top: 14cqw; left: 3.4cqw; right: 3.4cqw;
-  display: flex; align-items: center; gap: 3.4cqw; padding: 3.6cqw 4cqw; border-radius: 4cqw;
-  background: rgba(250, 250, 250, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 1.5cqw 5cqw rgba(0, 0, 0, 0.16); font-size: 4.8cqw; color: rgba(60, 60, 67, 0.6);
-}
-.searchcard i { width: 2.8cqw; height: 2.8cqw; border-radius: 50%; background: #E53935; flex: none; }
-.banner {
-  position: absolute; z-index: 2; top: 14cqw; left: 4cqw; right: 4cqw;
-  display: flex; align-items: center; justify-content: space-between; gap: 3cqw;
-  padding: 4.4cqw 4.4cqw; border-radius: 5.4cqw;
-  background: rgba(250, 250, 250, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 2cqw 6cqw rgba(0, 0, 0, 0.18);
-}
-.banner .dist { font-size: 7.4cqw; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.banner .eta { font-size: 5cqw; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.banner .stop { background: #FF3B30; color: #FFFFFF; font-size: 5cqw; font-weight: 600; padding: 2.2cqw 4cqw; border-radius: 2.8cqw; }
-/* Navigation section: text beside a second phone */
-.nav-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
-.nav-row .block-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
-@media (max-width: 900px) { .nav-row { grid-template-columns: minmax(0, 1fr); } }
 /* iOS notification, posted by the app on every zone change */
 .notif {
   position: absolute; z-index: 4; top: 12.5cqw; left: 3cqw; right: 3cqw;
@@ -162,7 +146,7 @@ p { margin: 0; }
 .notif .head span { color: rgba(60, 60, 67, 0.6); }
 /* Home-screen widget next to the phone, in sync with the walk */
 .phone .live-widget {
-  position: absolute; z-index: 5; left: -20%; top: 38%; width: 46%; aspect-ratio: 1; border-radius: 22%;
+  position: absolute; z-index: 5; left: -20%; top: 60%; width: 46%; aspect-ratio: 1; border-radius: 22%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%;
   background: var(--clear); color: var(--white); box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.55);
   transition: background-color 0.35s; font-weight: 600; font-size: clamp(11px, 1.1vw, 14px);
@@ -257,7 +241,6 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
     <nav aria-label="Sections">
       <a href="#fonctionnement">Fonctionnement</a>
       <a href="#widget">Widget</a>
-      <a href="#itineraires">Itinéraires</a>
       <a href="#fonctions">Fonctions</a>
     </nav>
   </header>
@@ -267,7 +250,7 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
       <div class="hero-copy">
         <p class="label">Vidéosurveillance · France</p>
         <h2 class="hero-title">Sachez quand une caméra vous filme.</h2>
-        <p class="lede">KAMTO connaît l'emplacement de 117 278 caméras en France. Dès que vous entrez dans le champ de l'une d'elles, il vous prévient, même téléphone verrouillé.</p>
+        <p class="lede">KAMTO s'appuie sur plus de 70 000 caméras recensées en France. Dès que vous entrez dans le champ de l'une d'elles, il vous prévient, même téléphone verrouillé. Quand c'est le cas, il vous montre cette caméra, et seulement elle.</p>
         <div class="cta-row">
           <span class="soon">Bientôt sur l'App Store</span>
           <a class="ghost" href="#fonctionnement">Comment ça marche</a>
@@ -277,7 +260,13 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
       <figure class="device">
         <div class="phone">
           <div class="screen">
-            <canvas id="map" role="img" aria-label="Carte de KAMTO : le point bleu se déplace dans la rue et traverse les périmètres de 75 mètres autour des caméras ; à chaque entrée ou sortie, une notification s'affiche et le widget passe au rouge ou au vert."></canvas>
+            <div class="app-status" id="app-status" role="img" aria-label="Écran de KAMTO : un grand disque vert indique « Non observé », puis passe au rouge « Observé » quand vous entrez dans le champ d'une caméra ; une notification s'affiche et le widget change de couleur.">
+              <svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 1.5h3.4l.6 2.9 1.9.8 2.5-1.6 2.4 2.4-1.6 2.5.8 1.9 2.9.6v3.4l-2.9.6-.8 1.9 1.6 2.5-2.4 2.4-2.5-1.6-1.9.8-.6 2.9h-3.4l-.6-2.9-1.9-.8-2.5 1.6-2.4-2.4 1.6-2.5-.8-1.9-2.9-.6v-3.4l2.9-.6.8-1.9-1.6-2.5 2.4-2.4 2.5 1.6 1.9-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg>
+              <div class="disc" aria-hidden="true"><svg><use href="#cam"/></svg></div>
+              <div class="title" id="status-title" aria-hidden="true">Non observé</div>
+              <div class="detail" id="status-detail" aria-hidden="true">Aucune caméra connue ne vous filme ici.</div>
+              <div class="foot" aria-hidden="true">KAMTO vous prévient quand vous êtes à moins de 75 m d'une caméra connue (50 à 150 m, au choix). Seule la caméra qui vous filme est affichée.</div>
+            </div>
             <div class="island" aria-hidden="true"></div>
             <div class="statusbar" aria-hidden="true">
               <span id="clock">23:41</span>
@@ -287,24 +276,12 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
                 <svg viewBox="0 0 27 12"><rect x="0.5" y="0.5" width="23" height="11" rx="3" fill="none" stroke="#000" opacity="0.4"/><rect x="2" y="2" width="17" height="8" rx="1.6" fill="#000"/><rect x="24.5" y="4" width="1.8" height="4" rx="0.9" fill="#000" opacity="0.4"/></svg>
               </span>
             </div>
-            <div class="searchcard" aria-hidden="true"><i></i>Où aller ?</div>
             <div class="notif" id="notif" aria-live="polite">
               <span class="ico" aria-hidden="true"><svg><use href="#cam"/></svg></span>
               <span class="txt">
                 <span class="head"><b>KAMTO</b><span>maintenant</span></span>
-                <span id="notif-body">Vous êtes observé par une caméra à proximité</span>
+                <span id="notif-body">Vous êtes dans le champ d'une caméra.</span>
               </span>
-            </div>
-            <div class="ctrls" aria-hidden="true">
-              <span class="ctrl primary"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M17.5 6.5 7 11l4.6 1.4L13 17z" fill="#007AFF"/></svg></span>
-              <span class="ctrl"><svg viewBox="0 0 24 24"><rect x="1.5" y="6" width="14" height="12" rx="3" fill="currentColor"/><path d="M16.5 10.5 22 7.5v9l-5.5-3z" fill="currentColor"/><circle cx="18.5" cy="5.5" r="4.5" fill="#EBEBF0"/><path d="M18.5 3.3v4.4M16.3 5.5h4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-              <span class="ctrl"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.3 1.5h3.4l.6 2.9 1.9.8 2.5-1.6 2.4 2.4-1.6 2.5.8 1.9 2.9.6v3.4l-2.9.6-.8 1.9 1.6 2.5-2.4 2.4-2.5-1.6-1.9.8-.6 2.9h-3.4l-.6-2.9-1.9-.8-2.5 1.6-2.4-2.4 1.6-2.5-.8-1.9-2.9-.6v-3.4l2.9-.6.8-1.9-1.6-2.5 2.4-2.4 2.5 1.6 1.9-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg></span>
-            </div>
-            <div class="maplegend" aria-hidden="true">
-              <span><i style="background:#1976D2"></i>Ma position</span>
-              <span><i style="background:#E53935"></i>Caméra</span>
-              <span><i style="background:#FF9800"></i>Caméra (communauté)</span>
-              <span><i style="background:#1565C0"></i>Police</span>
             </div>
             <div class="homebar" aria-hidden="true"></div>
           </div>
@@ -315,8 +292,8 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
     </section>
 
     <div class="figures" role="list">
-      <div class="figure" role="listitem"><b>117 278</b><span>caméras recensées en France</span></div>
-      <div class="figure" role="listitem"><b>75 m</b><span>de périmètre autour de chacune</span></div>
+      <div class="figure" role="listitem"><b>+ de 70 000</b><span>caméras recensées en France</span></div>
+      <div class="figure" role="listitem"><b>50–150 m</b><span>de périmètre autour de chacune, au choix</span></div>
       <div class="figure" role="listitem"><b>24 h/24</b><span>même app fermée, téléphone verrouillé</span></div>
       <div class="figure" role="listitem"><b>5</b><span>langues : FR, EN, DE, ES, IT</span></div>
     </div>
@@ -328,8 +305,8 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
       </div>
       <ol class="steps">
         <li>
-          <h3>Les caméras sont sur la carte</h3>
-          <p>KAMTO connaît la position de 117 278 caméras en France et trace un périmètre de 75 m autour de chacune.</p>
+          <h3>KAMTO connaît les caméras</h3>
+          <p>Plus de 70 000 caméras recensées en France, chacune avec un périmètre de 50 à 150 m (75 m par défaut). L'app ne charge que celles qui sont autour de vous, et n'affiche que celle qui vous filme.</p>
         </li>
         <li>
           <h3>Votre téléphone veille</h3>
@@ -351,67 +328,16 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
         <div class="widget-copy">
           <p class="label">Écran d'accueil</p>
           <h2>Rouge ou vert, d'un coup d'œil</h2>
-          <p>Le widget KAMTO devient rouge quand vous êtes à moins de 75 m d'une caméra, et vert le reste du temps. Il fonctionne aussi quand l'app est fermée.</p>
+          <p>Le widget KAMTO devient rouge quand vous êtes à moins de 75 m d'une caméra connue (distance réglable), et vert le reste du temps. Il fonctionne aussi quand l'app est fermée.</p>
         </div>
       </div>
     </section>
 
-    <section class="block" id="itineraires">
-      <div class="nav-row">
-        <div>
-        <div class="block-head">
-          <h2>Et pour passer ailleurs</h2>
-          <p>Quand vous avez une destination, KAMTO peut aussi vous proposer un trajet à pied qui évite les caméras.</p>
-        </div>
-        <dl class="data-list">
-          <div><dt>Plusieurs trajets</dt><dd>KAMTO calcule plusieurs itinéraires et mesure la part de chacun qui passe à moins de 75 m d'une caméra.</dd></div>
-          <div><dt>Les plus discrets</dt><dd>Il vous propose les trois qui en croisent le moins, avec la distance et la durée.</dd></div>
-          <div><dt>En marchant</dt><dd>Un cône bleu indique votre direction, et l'alerte continue de vous prévenir si vous passez près d'une caméra.</dd></div>
-        </dl>
-        </div>
-        <figure class="device">
-          <div class="phone">
-            <div class="screen">
-              <canvas id="map-nav" role="img" aria-label="Écran de navigation de KAMTO : le point bleu avance sur l'itinéraire vert, qui passe en dehors des périmètres de 75 mètres autour des caméras rouges."></canvas>
-              <div class="island" aria-hidden="true"></div>
-              <div class="statusbar" aria-hidden="true">
-                <span class="clock-nav">23:41</span>
-                <span class="icons">
-                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#000"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#000"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#000"/></svg>
-                  <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0L3.5 6.9zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.4 1.4a7.6 7.6 0 0 0-10.8 0L1.2 4.6z" fill="#000"/></svg>
-                  <svg viewBox="0 0 27 12"><rect x="0.5" y="0.5" width="23" height="11" rx="3" fill="none" stroke="#000" opacity="0.4"/><rect x="2" y="2" width="17" height="8" rx="1.6" fill="#000"/><rect x="24.5" y="4" width="1.8" height="4" rx="0.9" fill="#000" opacity="0.4"/></svg>
-                </span>
-              </div>
-              <div class="banner">
-                <div>
-                  <div class="dist" id="nav-dist">3.3 km</div>
-                  <div class="eta" id="nav-eta">39 min restantes</div>
-                </div>
-                <span class="stop">Arrêter</span>
-              </div>
-              <div class="ctrls" aria-hidden="true">
-                <span class="ctrl primary"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M17.5 6.5 7 11l4.6 1.4L13 17z" fill="#007AFF"/></svg></span>
-                <span class="ctrl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m8 8 8 8M16 8l-8 8" stroke="#EBEBF0" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-                <span class="ctrl"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.3 1.5h3.4l.6 2.9 1.9.8 2.5-1.6 2.4 2.4-1.6 2.5.8 1.9 2.9.6v3.4l-2.9.6-.8 1.9 1.6 2.5-2.4 2.4-2.5-1.6-1.9.8-.6 2.9h-3.4l-.6-2.9-1.9-.8-2.5 1.6-2.4-2.4 1.6-2.5-.8-1.9-2.9-.6v-3.4l2.9-.6.8-1.9-1.6-2.5 2.4-2.4 2.5 1.6 1.9-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg></span>
-              </div>
-              <div class="maplegend" aria-hidden="true">
-                <span><i style="background:#1976D2"></i>Ma position</span>
-                <span><i style="background:#E53935"></i>Caméra</span>
-                <span><i style="background:#FF9800"></i>Caméra (communauté)</span>
-                <span><i style="background:#1565C0"></i>Police</span>
-              </div>
-              <div class="homebar" aria-hidden="true"></div>
-            </div>
-          </div>
-          <figcaption>En navigation : l'itinéraire vert passe en dehors des périmètres de 75 m autour des caméras.</figcaption>
-        </figure>
-      </div>
-    </section>
 
     <section class="block" id="fonctions">
       <div class="block-head">
         <h2>Ce que fait l'app</h2>
-        <p>Tout ce qu'il faut pour savoir où sont les caméras et passer ailleurs.</p>
+        <p>Une seule question, une réponse claire : est-ce qu'une caméra vous filme en ce moment ?</p>
       </div>
       <div class="features">
         <div class="feature">
@@ -426,407 +352,73 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
-          <h3>Les périmètres sur la carte</h3>
-          <p>Voyez où sont les caméras autour de vous, avec leur zone de 75 m. Le cercle s'affiche ou se masque dans les réglages.</p>
+          <h3>Seulement autour de vous</h3>
+          <p>L'app ne demande au serveur que les caméras à environ 1 km de votre position, pour savoir si vous êtes dans leur champ.</p>
         </div>
         <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
-          <h3>Ajoutez une caméra</h3>
-          <p>Vous en voyez une qui manque ? Placez-la sur la carte. Les autres utilisateurs confirment ou signalent les erreurs.</p>
-        </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19c4-1 3-7 8-8s4-6 8-7"/><circle cx="4" cy="19" r="1.6" fill="currentColor"/><circle cx="20" cy="4" r="1.6" fill="currentColor"/></svg>
-          <h3>Itinéraires hors champ</h3>
-          <p>Si vous préférez passer ailleurs, KAMTO calcule un trajet qui évite les caméras.</p>
-        </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V4h8v3"/><path d="M12 11v4"/></svg>
-          <h3>Toutes les caméras dans le téléphone</h3>
-          <p>La base complète est gardée sur l'appareil et mise à jour une fois par jour.</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 5 9 7a9.6 9.6 0 0 1-2.3 3.3M6.2 6.2C4 7.7 3 10.6 3 12c0 2 4 7 9 7a9.3 9.3 0 0 0 4.4-1.1"/></svg>
+          <h3>Seulement la caméra qui vous filme</h3>
+          <p>Quand vous êtes filmé, KAMTO affiche la caméra concernée. Il n'y a pas de carte de toutes les caméras : l'app ne sert pas à les repérer ni à les éviter.</p>
         </div>
       </div>
     </section>
 
     <section class="closing">
       <h2>KAMTO</h2>
-      <p>Bientôt disponible sur iPhone.</p>
+      <p>Bientôt disponible sur iPhone, en France.</p>
       <span class="soon">Bientôt sur l'App Store</span>
     </section>
   </main>
 
   <footer>
     <span>© 2026 KAMTO</span>
-    <span>Données caméras : © contributeurs OpenStreetMap, data.gouv.fr</span>
+    <span>Données caméras : © contributeurs OpenStreetMap (ODbL), data.gouv.fr et données ouvertes des villes</span>
+    <a href="confidentialite.html">Confidentialité</a>
   </footer>
 </div>
 
 <script>
 (() => {
-  const canvas = document.getElementById("map");
-  const ctx = canvas.getContext("2d");
+  // Zone status → app screen + notification + widget, like LocationService / WidgetState.
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-
-  // World in metres: 110 m street grid (a Paris-sized block), 75 m camera perimeter.
-  const S = 110, R = 75;
-  const C = {
-    land: "#F3F0EA", park: "#CFE8C3", casing: "#DDD7CB", street: "#FFFFFF",
-    avenueCasing: "#E6D39A", avenue: "#FCEFC2", label: "#8A8579",
-    cam: "#E53935", community: "#FF9800", police: "#1565C0", blue: "#1976D2"
-  };
-  // A stroll through the streets (not a KAMTO route: this one walks into camera zones).
-  const walk = [[4,19],[4,14],[6,14],[6,9],[3,9],[3,4],[5,4],[5,0]].map(([c, r]) => [c * S, r * S]);
-  const avenuesX = [5], avenuesY = [12];
-  const parks = [[0, 13], [7, 7], [1, 3], [8, 15]];
-  const labels = [
-    { text: "Rue de la Roquette", x: 1.5 * S, y: 14 * S, v: false },
-    { text: "Boulevard Voltaire", x: 5 * S, y: 10.5 * S, v: true },
-    { text: "Rue Oberkampf", x: 7.5 * S, y: 12 * S, v: false },
-    { text: "Rue Saint-Maur", x: 3 * S, y: 6.5 * S, v: true },
-    { text: "Avenue Parmentier", x: 8 * S, y: 3.5 * S, v: true }
-  ];
-
-  const segs = []; let total = 0;
-  for (let i = 1; i < walk.length; i++) {
-    const [ax, ay] = walk[i - 1], [bx, by] = walk[i];
-    const len = Math.hypot(bx - ax, by - ay);
-    segs.push({ ax, ay, bx, by, len, start: total }); total += len;
-  }
-  function at(d) {
-    for (const s of segs) if (d <= s.start + s.len) {
-      const k = (d - s.start) / s.len;
-      return { x: s.ax + (s.bx - s.ax) * k, y: s.ay + (s.by - s.ay) * k, s };
-    }
-    const s = segs[segs.length - 1];
-    return { x: s.bx, y: s.by, s };
-  }
-  function distToSeg(px, py, s) {
-    const dx = s.bx - s.ax, dy = s.by - s.ay;
-    const t = Math.max(0, Math.min(1, ((px - s.ax) * dx + (py - s.ay) * dy) / (s.len * s.len)));
-    return Math.hypot(px - (s.ax + t * dx), py - (s.ay + t * dy));
-  }
-  const distToWalk = (x, y) => Math.min(...segs.map(s => distToSeg(x, y, s)));
-
-  // A few cameras right by the walk, so it enters and leaves zones; the rest
-  // scattered on other streets.
-  const cameras = [380, 950, 1500, 2050, 2550].map((d, i) => {
-    const p = at(d), dx = (p.s.bx - p.s.ax) / p.s.len, dy = (p.s.by - p.s.ay) / p.s.len;
-    const side = i % 2 ? 1 : -1;
-    return { x: p.x - dy * 35 * side, y: p.y + dx * 35 * side, community: i === 3 };
-  });
-  let seed = 11;
-  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let c = -4; c <= 13; c++) for (let r = -5; r <= 25; r++) {
-    for (const [x, y] of [[c * S, r * S], [(c + 0.5) * S, r * S], [c * S, (r + 0.5) * S]]) {
-      if (rand() < 0.16 && distToWalk(x, y) > R + 10) cameras.push({ x, y, community: rand() < 0.06 });
-    }
-  }
-  const police = [[8 * S, 10 * S], [1 * S, 6 * S]];
-
-  let w = 0, h = 0;
-  function resize() {
-    const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    w = r.width; h = r.height;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  // Zone status → notification + widget, like LocationService / WidgetState.
+  const app = document.getElementById("app-status");
+  const title = document.getElementById("status-title"), detail = document.getElementById("status-detail");
   const notif = document.getElementById("notif"), notifBody = document.getElementById("notif-body");
   const widget = document.getElementById("live-widget"), widgetLabel = document.getElementById("live-widget-label");
   let inZone = null, hideTimer = 0;
   function setZone(z, announce) {
     if (z === inZone) return;
     inZone = z;
+    app.classList.toggle("in", z);
     widget.classList.toggle("in", z);
-    widgetLabel.textContent = z ? "Observé" : "Non observé";
+    title.textContent = widgetLabel.textContent = z ? "Observé" : "Non observé";
+    detail.textContent = z ? "Vous êtes dans le champ d'une caméra connue." : "Aucune caméra connue ne vous filme ici.";
     if (!announce) return;
-    notifBody.textContent = z ? "Vous êtes observé par une caméra à proximité" : "Vous n'êtes plus dans une zone surveillée";
+    notifBody.textContent = z ? "Vous êtes dans le champ d'une caméra." : "Vous n'êtes plus dans le champ d'une caméra.";
     notif.classList.add("show");
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => notif.classList.remove("show"), 2600);
   }
 
-  function draw(d, announce) {
-    const me = at(d);
-    const k = w / 380;                      // 380 m across the screen
-    const ox = me.x - (w / k) / 2, oy = me.y - (h / k) * 0.55;
-    const X = (x) => (x - ox) * k, Y = (y) => (y - oy) * k;
-    const c0 = Math.floor(ox / S) - 1, c1 = Math.ceil((ox + w / k) / S) + 1;
-    const r0 = Math.floor(oy / S) - 1, r1 = Math.ceil((oy + h / k) / S) + 1;
-
-    ctx.fillStyle = C.land; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = C.park;
-    parks.forEach(([c, r]) => ctx.fillRect(X(c * S + 9), Y(r * S + 9), (S - 18) * k, (S - 18) * k));
-
-    ctx.lineCap = "butt";
-    const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.stroke(); };
-    for (const pass of [0, 1]) {
-      for (let c = c0; c <= c1; c++) {
-        const av = avenuesX.includes(c);
-        ctx.strokeStyle = pass ? (av ? C.avenue : C.street) : (av ? C.avenueCasing : C.casing);
-        ctx.lineWidth = (av ? 22 : 15) * k + (pass ? 0 : 2);
-        line(c * S, r0 * S, c * S, r1 * S);
-      }
-      for (let r = r0; r <= r1; r++) {
-        const av = avenuesY.includes(r);
-        ctx.strokeStyle = pass ? (av ? C.avenue : C.street) : (av ? C.avenueCasing : C.casing);
-        ctx.lineWidth = (av ? 22 : 15) * k + (pass ? 0 : 2);
-        line(c0 * S, r * S, c1 * S, r * S);
-      }
-    }
-
-    ctx.fillStyle = C.label; ctx.font = `500 ${Math.max(8, 8.5 * k)}px -apple-system, "Helvetica Neue", Arial, sans-serif`;
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    labels.forEach(l => {
-      ctx.save(); ctx.translate(X(l.x), Y(l.y)); if (l.v) ctx.rotate(-Math.PI / 2);
-      ctx.fillText(l.text, 0, 0); ctx.restore();
-    });
-
-    const visible = (x, y, m) => X(x) > -m && X(x) < w + m && Y(y) > -m && Y(y) < h + m;
-
-    let zone = false;
-    cameras.forEach(cam => {
-      if (Math.hypot(cam.x - me.x, cam.y - me.y) <= R) zone = true;
-      if (!visible(cam.x, cam.y, R * k)) return;
-      const col = cam.community ? C.community : C.cam;
-      ctx.beginPath(); ctx.arc(X(cam.x), Y(cam.y), R * k, 0, Math.PI * 2);
-      ctx.globalAlpha = 0.12; ctx.fillStyle = col; ctx.fill();
-      ctx.globalAlpha = 0.5; ctx.lineWidth = 1; ctx.strokeStyle = col; ctx.stroke();
-      ctx.globalAlpha = 1;
-    });
-    cameras.forEach(cam => {
-      if (!visible(cam.x, cam.y, 10)) return;
-      ctx.beginPath(); ctx.arc(X(cam.x), Y(cam.y), 5, 0, Math.PI * 2);
-      ctx.fillStyle = cam.community ? C.community : C.cam; ctx.fill();
-      ctx.lineWidth = 1.5; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
-    });
-    police.forEach(([x, y]) => {
-      if (!visible(x, y, 14)) return;
-      ctx.beginPath(); ctx.arc(X(x), Y(y), 11, 0, Math.PI * 2); ctx.fillStyle = C.police; ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
-      ctx.fillStyle = "#FFFFFF"; ctx.font = "700 11px -apple-system, Arial, sans-serif"; ctx.fillText("P", X(x), Y(y) + 0.5);
-    });
-
-    // Me: plain blue dot (the heading cone only appears during navigation).
-    ctx.beginPath(); ctx.arc(X(me.x), Y(me.y), 8, 0, Math.PI * 2); ctx.fillStyle = C.blue; ctx.fill();
-    ctx.lineWidth = 2.5; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
-
-    setZone(zone, announce);
-  }
-
-  const walkMs = 90000;
-  let start = performance.now(), frame = 0, first = true;
-  function tick(now) {
-    draw(((now - start) % walkMs) / walkMs * total, !first);
-    first = false;
-    frame = requestAnimationFrame(tick);
+  // A walk: a while out of view, then a few seconds inside a camera's zone.
+  const outMs = 7000, inMs = 5000;
+  let timer = 0;
+  function loop(z) {
+    setZone(z, true);
+    timer = setTimeout(() => loop(!z), z ? inMs : outMs);
   }
   function render() {
-    cancelAnimationFrame(frame);
-    resize();
-    // Still frame: inside the first camera zone, widget red.
-    if (reduce.matches) draw(380, false); else { first = true; frame = requestAnimationFrame(tick); }
+    clearTimeout(timer);
+    // Still frame: inside a camera zone, widget red.
+    if (reduce.matches) setZone(true, false);
+    else { setZone(false, false); timer = setTimeout(() => loop(true), outMs); }
   }
-  new ResizeObserver(render).observe(canvas);
   reduce.addEventListener("change", render);
   render();
 
   const clock = document.getElementById("clock");
   const pad = (n) => String(n).padStart(2, "0");
   const tickClock = () => { const d = new Date(); clock.textContent = `${d.getHours()}:${pad(d.getMinutes())}`; };
-  tickClock(); setInterval(tickClock, 10000);
-})();
-</script>
-<script>
-(() => {
-  const canvas = document.getElementById("map-nav");
-  const ctx = canvas.getContext("2d");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-
-  // World in metres: 110 m street grid (a Paris-sized block), 75 m camera perimeter.
-  const S = 110, R = 75;
-  const C = {
-    land: "#F3F0EA", park: "#CFE8C3", casing: "#DDD7CB", street: "#FFFFFF",
-    avenueCasing: "#E6D39A", avenue: "#FCEFC2", label: "#8A8579",
-    cam: "#E53935", community: "#FF9800", police: "#1565C0",
-    route: "#2E7D32", blue: "#1976D2", pin: "#FF3B30"
-  };
-  const grid = [[4,19],[4,16],[2,16],[2,12],[5,12],[5,9],[3,9],[3,5],[6,5],[6,2],[4,2],[4,0]];
-  const route = grid.map(([c, r]) => [c * S, r * S]);
-  const avenuesX = [5], avenuesY = [12];
-  const parks = [[0, 13], [7, 7], [1, 3], [8, 15]];
-  const labels = [
-    { text: "Rue de la Roquette", x: 0.5 * S, y: 16 * S, v: false },
-    { text: "Boulevard Voltaire", x: 5 * S, y: 10.5 * S, v: true },
-    { text: "Rue Oberkampf", x: 7.5 * S, y: 12 * S, v: false },
-    { text: "Rue Saint-Maur", x: 3 * S, y: 6.5 * S, v: true },
-    { text: "Avenue Parmentier", x: 8 * S, y: 3.5 * S, v: true }
-  ];
-
-  function distToSeg(px, py, [ax, ay], [bx, by]) {
-    const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
-    const t = len2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) : 0;
-    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
-  }
-  const distToRoute = (x, y) => Math.min(...route.slice(1).map((b, i) => distToSeg(x, y, route[i], b)));
-
-  // Cameras scattered along the streets, never within the perimeter of the route:
-  // that is exactly what the route was chosen to avoid.
-  let seed = 7;
-  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const cameras = [];
-  for (let c = -4; c <= 13; c++) for (let r = -5; r <= 25; r++) {
-    for (const [x, y] of [[c * S, r * S], [(c + 0.5) * S, r * S], [c * S, (r + 0.5) * S]]) {
-      if (rand() < 0.22 && distToRoute(x, y) > R + 10) cameras.push({ x, y, community: rand() < 0.06 });
-    }
-  }
-  const police = [[7 * S, 10 * S], [0, 7 * S]].filter(([x, y]) => distToRoute(x, y) > 40);
-
-  const segs = []; let total = 0;
-  for (let i = 1; i < route.length; i++) {
-    const [ax, ay] = route[i - 1], [bx, by] = route[i];
-    const len = Math.hypot(bx - ax, by - ay);
-    segs.push({ ax, ay, bx, by, len, start: total }); total += len;
-  }
-  function at(d) {
-    for (const s of segs) if (d <= s.start + s.len) {
-      const k = (d - s.start) / s.len;
-      return { x: s.ax + (s.bx - s.ax) * k, y: s.ay + (s.by - s.ay) * k, angle: Math.atan2(s.by - s.ay, s.bx - s.ax), seg: s };
-    }
-    const s = segs[segs.length - 1];
-    return { x: s.bx, y: s.by, angle: Math.atan2(s.by - s.ay, s.bx - s.ax), seg: s };
-  }
-
-  let w = 0, h = 0;
-  function resize() {
-    const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    w = r.width; h = r.height;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  const dist = document.getElementById("nav-dist"), eta = document.getElementById("nav-eta");
-  function updateBanner(remaining) {
-    // Same formatting as NavigationBanner.swift (walking speed 1.4 m/s).
-    dist.textContent = remaining >= 1000 ? (remaining / 1000).toFixed(1) + " km" : Math.floor(remaining) + " m";
-    eta.textContent = Math.floor(remaining / 1.4 / 60) + " min restantes";
-  }
-
-  function draw(d) {
-    const me = at(d);
-    const k = w / 380;                      // 380 m across the screen
-    const ox = me.x - (w / k) / 2, oy = me.y - (h / k) * 0.62;
-    const X = (x) => (x - ox) * k, Y = (y) => (y - oy) * k;
-    const c0 = Math.floor(ox / S) - 1, c1 = Math.ceil((ox + w / k) / S) + 1;
-    const r0 = Math.floor(oy / S) - 1, r1 = Math.ceil((oy + h / k) / S) + 1;
-
-    ctx.fillStyle = C.land; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = C.park;
-    parks.forEach(([c, r]) => ctx.fillRect(X(c * S + 9), Y(r * S + 9), (S - 18) * k, (S - 18) * k));
-
-    // Streets: casing, then fill; avenues wider and yellow like Apple Maps.
-    ctx.lineCap = "butt";
-    const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.stroke(); };
-    for (const pass of [0, 1]) {
-      for (let c = c0; c <= c1; c++) {
-        const av = avenuesX.includes(c);
-        ctx.strokeStyle = pass ? (av ? C.avenue : C.street) : (av ? C.avenueCasing : C.casing);
-        ctx.lineWidth = (av ? 22 : 15) * k + (pass ? 0 : 2);
-        line(c * S, r0 * S, c * S, r1 * S);
-      }
-      for (let r = r0; r <= r1; r++) {
-        const av = avenuesY.includes(r);
-        ctx.strokeStyle = pass ? (av ? C.avenue : C.street) : (av ? C.avenueCasing : C.casing);
-        ctx.lineWidth = (av ? 22 : 15) * k + (pass ? 0 : 2);
-        line(c0 * S, r * S, c1 * S, r * S);
-      }
-    }
-
-    // Street names
-    ctx.fillStyle = C.label; ctx.font = `500 ${Math.max(8, 8.5 * k)}px -apple-system, "Helvetica Neue", Arial, sans-serif`;
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    labels.forEach(l => {
-      ctx.save(); ctx.translate(X(l.x), Y(l.y)); if (l.v) ctx.rotate(-Math.PI / 2);
-      ctx.fillText(l.text, 0, 0); ctx.restore();
-    });
-
-    const visible = (x, y, m) => X(x) > -m && X(x) < w + m && Y(y) > -m && Y(y) < h + m;
-
-    // 75 m perimeters (the "show perimeter" setting, on by default)
-    cameras.forEach(cam => {
-      if (!visible(cam.x, cam.y, R * k)) return;
-      const col = cam.community ? C.community : C.cam;
-      ctx.beginPath(); ctx.arc(X(cam.x), Y(cam.y), R * k, 0, Math.PI * 2);
-      ctx.globalAlpha = 0.12; ctx.fillStyle = col; ctx.fill();
-      ctx.globalAlpha = 0.5; ctx.lineWidth = 1; ctx.strokeStyle = col; ctx.stroke();
-      ctx.globalAlpha = 1;
-    });
-
-    // Selected route
-    ctx.beginPath(); route.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)));
-    ctx.lineWidth = 6; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.strokeStyle = C.route; ctx.stroke();
-
-    // Camera dots
-    cameras.forEach(cam => {
-      if (!visible(cam.x, cam.y, 10)) return;
-      ctx.beginPath(); ctx.arc(X(cam.x), Y(cam.y), 5, 0, Math.PI * 2);
-      ctx.fillStyle = cam.community ? C.community : C.cam; ctx.fill();
-      ctx.lineWidth = 1.5; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
-    });
-
-    // Police stations
-    police.forEach(([x, y]) => {
-      if (!visible(x, y, 14)) return;
-      ctx.beginPath(); ctx.arc(X(x), Y(y), 11, 0, Math.PI * 2); ctx.fillStyle = C.police; ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
-      ctx.fillStyle = "#FFFFFF"; ctx.font = "700 11px -apple-system, Arial, sans-serif"; ctx.fillText("P", X(x), Y(y) + 0.5);
-    });
-
-    // Destination pin
-    const [ex, ey] = route[route.length - 1];
-    if (visible(ex, ey, 40)) {
-      const px = X(ex), py = Y(ey);
-      ctx.beginPath(); ctx.arc(px, py - 22, 12, Math.PI * 0.8, Math.PI * 0.2); ctx.lineTo(px, py - 2); ctx.closePath();
-      ctx.fillStyle = C.pin; ctx.fill();
-      ctx.beginPath(); ctx.arc(px, py - 22, 4.5, 0, Math.PI * 2); ctx.fillStyle = "#FFFFFF"; ctx.fill();
-    }
-
-    // Me: blue dot with heading cone (only shown while navigating)
-    const mx = X(me.x), my = Y(me.y);
-    const grad = ctx.createRadialGradient(mx, my, 6, mx, my, 36);
-    grad.addColorStop(0, "rgba(25,118,210,0.6)"); grad.addColorStop(1, "rgba(25,118,210,0)");
-    ctx.beginPath(); ctx.moveTo(mx, my); ctx.arc(mx, my, 36, me.angle - Math.PI / 6, me.angle + Math.PI / 6); ctx.closePath();
-    ctx.fillStyle = grad; ctx.fill();
-    ctx.beginPath(); ctx.arc(mx, my, 8, 0, Math.PI * 2); ctx.fillStyle = C.blue; ctx.fill();
-    ctx.lineWidth = 2.5; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
-
-    updateBanner(total - d);
-  }
-
-  // Walk the whole route in ~50 s, pause at the destination, start again.
-  const walkMs = 50000, pauseMs = 2500;
-  let start = performance.now(), frame = 0;
-  function tick(now) {
-    const t = (now - start) % (walkMs + pauseMs);
-    draw(Math.min(1, t / walkMs) * total);
-    frame = requestAnimationFrame(tick);
-  }
-  let onScreen = false;
-  function render() {
-    cancelAnimationFrame(frame);
-    resize();
-    if (reduce.matches || !onScreen) draw(total * 0.35); else frame = requestAnimationFrame(tick);
-  }
-  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; render(); }).observe(canvas);
-  new ResizeObserver(render).observe(canvas);
-  reduce.addEventListener("change", render);
-  render();
-
-  const clocks = document.querySelectorAll(".clock-nav");
-  const pad = (n) => String(n).padStart(2, "0");
-  const tickClock = () => { const d = new Date(); clocks.forEach(c => c.textContent = `${d.getHours()}:${pad(d.getMinutes())}`); };
   tickClock(); setInterval(tickClock, 10000);
 })();
 </script>
