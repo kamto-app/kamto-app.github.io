@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KAMTO</title>
 <style>
-/* Layout: the app's grey splash screen, extended into a page — white type on systemGray, hero pairs the pitch with an iPhone showing the app's observed / not observed screen, its alerts and the red/green widget, white hairline-ruled sections. Single look in every theme. */
+/* Layout: the app's grey splash screen, extended into a page — white type on systemGray, hero pairs the pitch with an iPhone showing the app's map and status banner, its alerts and the red/green widget, white hairline-ruled sections. Single look in every theme. */
 :root {
   --grey: #8E8E93;          /* iOS systemGray, same as the app's splash */
   --grey-dark: #7A7A80;     /* map blocks, widget shadow */
@@ -110,23 +110,42 @@ p { margin: 0; }
 }
 .statusbar svg { height: 3.6cqw; width: auto; display: block; }
 .statusbar .icons { display: flex; gap: 1.4cqw; align-items: center; }
-/* The app's single screen: a big red/green disc, observed or not */
-.app-status {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
-  padding: 26cqw 8cqw 10cqw; text-align: center; background: #FFFFFF;
+/* The app's single screen: a full-screen map, the status banner, and only the camera filming you */
+.app-map { position: absolute; inset: 0; }
+.app-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.app-map .street { fill: none; stroke: #FFFFFF; stroke-width: 5; }
+.app-map .street.small { stroke-width: 2.6; }
+.app-map .avenue { fill: none; stroke: #C9CED6; stroke-width: 8; }
+.app-map .watch { opacity: 0; transition: opacity 0.3s; }
+.app-map.in .watch { opacity: 1; }
+.app-map .wave { fill: var(--walker); fill-opacity: 0.18; stroke: var(--walker); stroke-width: 0.35; transform-box: fill-box; transform-origin: center; animation: radar 2.4s linear infinite; }
+.app-map .wave:nth-of-type(2) { animation-delay: -0.8s; }
+.app-map .wave:nth-of-type(3) { animation-delay: -1.6s; }
+.app-map.in .wave { fill: #E53935; stroke: #E53935; }
+@keyframes radar { from { transform: scale(1); opacity: 0.6; } to { transform: scale(6); opacity: 0; } }
+.app-map .banner {
+  position: absolute; z-index: 1; top: 16.5cqw; left: 2.6cqw; right: 2.6cqw; display: flex; align-items: center; gap: 3cqw;
+  padding: 3cqw; border-radius: 3.6cqw; background: rgba(248, 248, 248, 0.9);
 }
-.app-status .gear { position: absolute; top: 14cqw; right: 6cqw; width: 6.4cqw; height: 6.4cqw; color: #007AFF; }
-.app-status .disc {
-  width: 56cqw; aspect-ratio: 1; border-radius: 50%; margin-top: 14cqw;
-  display: grid; place-items: center; background: var(--clear); color: #FFFFFF;
-  box-shadow: 0 0 9cqw rgba(46, 125, 50, 0.4); transition: background-color 0.35s, box-shadow 0.35s;
+.app-map .badge { width: 9cqw; height: 9cqw; border-radius: 50%; flex: none; display: grid; place-items: center; color: #FFFFFF; background: var(--clear); transition: background-color 0.25s; }
+.app-map.in .badge { background: #E53935; }
+.app-map .badge svg { width: 5.4cqw; height: 5.4cqw; }
+.app-map .badge .rec, .app-map.in .badge .ok { display: none; }
+.app-map.in .badge .rec { display: block; }
+.app-map .banner b { display: block; font-size: 3.9cqw; font-weight: 600; line-height: 1.25; }
+.app-map .banner small { display: block; font-size: 3.05cqw; line-height: 1.3; color: rgba(60, 60, 67, 0.7); }
+.app-map .legend { position: absolute; left: 3cqw; bottom: 9cqw; padding: 2.4cqw; border-radius: 2.6cqw; background: rgba(248, 248, 248, 0.88); font-size: 2.9cqw; line-height: 1.5; }
+.app-map .legend i { display: inline-block; width: 2cqw; height: 2cqw; border-radius: 50%; margin-right: 1.5cqw; background: var(--walker); }
+.app-map .legend .cam i { background: #E53935; }
+.app-map .btns { position: absolute; right: 4cqw; bottom: 9cqw; display: grid; gap: 2cqw; justify-items: center; }
+.app-map .btns span { display: grid; place-items: center; width: 11cqw; height: 8cqw; border-radius: 4cqw; background: var(--walker); color: #FFFFFF; }
+.app-map .btns span + span { width: 8cqw; background: rgba(225, 228, 234, 0.95); color: var(--walker); }
+.app-map .btns svg { width: 5cqw; height: 5cqw; }
+@media (prefers-reduced-motion: reduce) {
+  .app-map .wave { animation: none; transform: scale(3); opacity: 0.35; }
+  .app-map .wave + .wave { display: none; }
+  .app-map .watch, .app-map .badge { transition: none; }
 }
-.app-status .disc svg { width: 56%; height: 44%; }
-.app-status.in .disc { background: var(--watch); box-shadow: 0 0 9cqw rgba(211, 47, 47, 0.4); }
-.app-status .title { margin-top: 8cqw; font-size: 8.6cqw; font-weight: 700; line-height: 1.1; }
-.app-status .detail { margin-top: 2.4cqw; font-size: 4.2cqw; line-height: 1.35; color: rgba(60, 60, 67, 0.6); }
-.app-status .foot { margin-top: auto; font-size: 3.3cqw; line-height: 1.35; color: rgba(60, 60, 67, 0.6); }
-@media (prefers-reduced-motion: reduce) { .app-status .disc { transition: none; } }
 .homebar { position: absolute; z-index: 3; bottom: 2.4cqw; left: 50%; transform: translateX(-50%); width: 36cqw; height: 1.4cqw; border-radius: 999px; background: #000000; }
 /* iOS notification, posted by the app on every zone change */
 .notif {
@@ -260,12 +279,33 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
       <figure class="device">
         <div class="phone">
           <div class="screen">
-            <div class="app-status" id="app-status" role="img" aria-label="Écran de KAMTO : un grand disque vert indique « Non observé », puis passe au rouge « Observé » quand vous entrez dans le champ d'une caméra ; une notification s'affiche et le widget change de couleur.">
-              <svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 1.5h3.4l.6 2.9 1.9.8 2.5-1.6 2.4 2.4-1.6 2.5.8 1.9 2.9.6v3.4l-2.9.6-.8 1.9 1.6 2.5-2.4 2.4-2.5-1.6-1.9.8-.6 2.9h-3.4l-.6-2.9-1.9-.8-2.5 1.6-2.4-2.4 1.6-2.5-.8-1.9-2.9-.6v-3.4l2.9-.6.8-1.9-1.6-2.5 2.4-2.4 2.5 1.6 1.9-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg>
-              <div class="disc" aria-hidden="true"><svg><use href="#cam"/></svg></div>
-              <div class="title" id="status-title" aria-hidden="true">Non observé</div>
-              <div class="detail" id="status-detail" aria-hidden="true">Aucune caméra connue ne vous filme ici.</div>
-              <div class="foot" aria-hidden="true">KAMTO vous prévient quand vous êtes à moins de 75 m d'une caméra connue (50 à 150 m, au choix). Seule la caméra qui vous filme est affichée.</div>
+            <div class="app-map" id="app-map" role="img" aria-label="Écran de KAMTO : une carte centrée sur votre position, un point bleu entouré d'une onde radar. Le bandeau vert indique « Aucune caméra à proximité ». Quand vous entrez dans la zone d'une caméra, il passe au rouge et cette caméra apparaît sur la carte avec son cercle.">
+              <svg viewBox="0 0 100 216.7" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <g transform="rotate(-24 50 108)"><g id="world">
+                  <rect x="-140" y="-160" width="400" height="560" fill="#F1EDE4"/>
+                  <g fill="#E8E1D3"><rect x="-31" y="5" width="20" height="24"/><rect x="25" y="35" width="22" height="28"/><rect x="58" y="-27" width="23" height="26"/><rect x="87" y="69" width="22" height="30"/><rect x="58" y="175" width="23" height="26"/><rect x="25" y="207" width="22" height="30"/><rect x="-5" y="145" width="24" height="24"/><rect x="87" y="145" width="22" height="24"/></g>
+                  <rect x="-60" y="69" width="79" height="70" rx="2" fill="#BFE5A3"/><rect x="58" y="205" width="51" height="32" rx="2" fill="#BFE5A3"/><rect x="87" y="-27" width="50" height="26" rx="2" fill="#BFE5A3"/>
+                  <ellipse cx="-14" cy="104" rx="13" ry="8" fill="#8FD0F2"/>
+                  <g fill="#9BD07C"><circle cx="-50" cy="78" r="2.6"/><circle cx="-38" cy="82" r="2.6"/><circle cx="-52" cy="128" r="2.6"/><circle cx="-30" cy="130" r="2.6"/><circle cx="8" cy="78" r="2.6"/><circle cx="12" cy="90" r="2.6"/><circle cx="10" cy="130" r="2.6"/><circle cx="-2" cy="132" r="2.6"/><circle cx="66" cy="213" r="2.6"/><circle cx="76" cy="228" r="2.6"/><circle cx="98" cy="214" r="2.6"/><circle cx="96" cy="-18" r="2.6"/><circle cx="110" cy="-10" r="2.6"/><circle cx="126" cy="-19" r="2.6"/></g>
+                  <path class="street" d="M-62 -120V340"/><path class="street small" d="M-34 -120V340"/><path class="street" d="M-8 -120V340"/><path class="street small" d="M22 -120V340"/><path class="street" d="M84 -120V340"/><path class="street small" d="M112 -120V340"/><path class="street" d="M140 -120V340"/><path class="street small" d="M166 -120V340"/><path class="street" d="M-90 -92H200"/><path class="street small" d="M-90 -64H200"/><path class="street" d="M-90 -30H200"/><path class="street small" d="M-90 2H200"/><path class="street" d="M-90 32H200"/><path class="street small" d="M-90 66H200"/><path class="street" d="M-90 142H200"/><path class="street small" d="M-90 172H200"/><path class="street" d="M-90 204H200"/><path class="street small" d="M-90 240H200"/><path class="street" d="M-90 272H200"/><path class="street small" d="M-90 304H200"/>
+                  <path class="avenue" d="M50 -120V340"/>
+                  <path d="M-140 -118C-40 -146 60 -98 260 -128V-160H-140z" fill="#8FD0F2"/>
+                  <g class="watch" transform="translate(61 108) rotate(24)">
+                    <circle r="19" fill="#E53935" fill-opacity="0.12" stroke="#E53935" stroke-opacity="0.5" stroke-width="0.4"/>
+                    <circle r="0.9" fill="#E53935"/><path d="M0 0V-4" stroke="#E53935" stroke-width="0.7"/>
+                    <circle cy="-6.4" r="3.4" fill="#E53935" stroke="#FFFFFF" stroke-width="0.7"/>
+                    <path d="M-1.9 -7.5h2.5v2.2h-2.5zM.9 -6.7l1.1-.7v2l-1.1-.7z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.3" stroke-linejoin="round"/>
+                  </g>
+                </g></g>
+                <g><circle class="wave" cx="50" cy="108" r="2"/><circle class="wave" cx="50" cy="108" r="2"/><circle class="wave" cx="50" cy="108" r="2"/>
+                  <circle cx="50" cy="108" r="2.1" fill="#1976D2" stroke="#FFFFFF" stroke-width="0.7"/></g>
+              </svg>
+              <div class="banner" aria-hidden="true">
+                <span class="badge"><svg class="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="rec" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="12.5" height="11" rx="2.6" fill="currentColor"/><path d="M16.5 10.5l5-3v9l-5-3z" fill="currentColor"/></svg></span>
+                <span><b id="status-title">Aucune caméra à proximité</b><small id="status-detail">Vous êtes hors du périmètre des caméras connues</small></span>
+              </div>
+              <div class="legend" aria-hidden="true"><div><i></i>Ma position</div><div class="cam"><i></i>Caméra qui vous filme</div></div>
+              <div class="btns" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 4L4 11l7 2 2 7z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.3 1.5h3.4l.6 2.9 1.9.8 2.5-1.6 2.4 2.4-1.6 2.5.8 1.9 2.9.6v3.4l-2.9.6-.8 1.9 1.6 2.5-2.4 2.4-2.5-1.6-1.9.8-.6 2.9h-3.4l-.6-2.9-1.9-.8-2.5 1.6-2.4-2.4 1.6-2.5-.8-1.9-2.9-.6v-3.4l2.9-.6.8-1.9-1.6-2.5 2.4-2.4 2.5 1.6 1.9-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg></span></div>
             </div>
             <div class="island" aria-hidden="true"></div>
             <div class="statusbar" aria-hidden="true">
@@ -381,7 +421,7 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
 (() => {
   // Zone status → app screen + notification + widget, like LocationService / WidgetState.
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const app = document.getElementById("app-status");
+  const app = document.getElementById("app-map");
   const title = document.getElementById("status-title"), detail = document.getElementById("status-detail");
   const notif = document.getElementById("notif"), notifBody = document.getElementById("notif-body");
   const widget = document.getElementById("live-widget"), widgetLabel = document.getElementById("live-widget-label");
@@ -391,27 +431,39 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
     inZone = z;
     app.classList.toggle("in", z);
     widget.classList.toggle("in", z);
-    title.textContent = widgetLabel.textContent = z ? "Observé" : "Non observé";
-    detail.textContent = z ? "Vous êtes dans le champ d'une caméra connue." : "Aucune caméra connue ne vous filme ici.";
+    widgetLabel.textContent = z ? "Observé" : "Non observé";
+    title.textContent = z ? "Vous êtes dans la zone d'une caméra" : "Aucune caméra à proximité";
+    detail.textContent = z ? "Vous êtes probablement filmé en ce moment" : "Vous êtes hors du périmètre des caméras connues";
     if (!announce) return;
     notifBody.textContent = z ? "Vous êtes dans le champ d'une caméra." : "Vous n'êtes plus dans le champ d'une caméra.";
     notif.classList.add("show");
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => notif.classList.remove("show"), 2600);
+    hideTimer = setTimeout(() => notif.classList.remove("show"), 1700);
   }
 
-  // A walk: a while out of view, then a few seconds inside a camera's zone.
-  const outMs = 7000, inMs = 5000;
-  let timer = 0;
-  function loop(z) {
-    setZone(z, true);
-    timer = setTimeout(() => loop(!z), z ? inMs : outMs);
+  // A walk up and down an avenue: the map follows the user, and the zone is
+  // the real distance to the camera, like the app.
+  const world = document.getElementById("world");
+  const cam = { x: 61, y: 108, r: 19 }, me = { x: 50, y: 108 };
+  const reach = 48, passMs = 15000;
+  let frame = 0, start = 0;
+  function walkTo(dy, announce) {
+    // Always true to scale: the user stays put, the streets slide under them.
+    world.setAttribute("transform", `translate(0 ${(-dy).toFixed(2)})`);
+    setZone(Math.hypot(cam.x - me.x, cam.y - (me.y + dy)) <= cam.r, announce);
+  }
+  function step(now) {
+    start ||= now;
+    const t = ((now - start) / passMs) % 2;
+    walkTo(reach * (t < 1 ? 1 - 2 * t : 2 * t - 3), true);
+    frame = requestAnimationFrame(step);
   }
   function render() {
-    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    start = 0;
     // Still frame: inside a camera zone, widget red.
-    if (reduce.matches) setZone(true, false);
-    else { setZone(false, false); timer = setTimeout(() => loop(true), outMs); }
+    if (reduce.matches) walkTo(6, false);
+    else { walkTo(reach, false); frame = requestAnimationFrame(step); }
   }
   reduce.addEventListener("change", render);
   render();
