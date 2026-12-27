@@ -2,6 +2,7 @@
 <html lang="fr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8E8E93">
 <title>KAMTO</title>
 <style>
 /* Layout: the app's grey splash screen, extended into a page — white type on systemGray, hero pairs the pitch with an iPhone showing the app's map and status banner, its alerts and the red/green widget, white hairline-ruled sections. Single look in every theme. */
@@ -238,6 +239,28 @@ section.block { padding-block: clamp(48px, 7vw, 96px); border-bottom: 1px solid 
 .closing h2 { font-size: clamp(56px, 14vw, 120px); font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
 .closing p { color: var(--white-soft); font-size: var(--step-1); }
 footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--step--1); color: var(--white-soft); }
+/* Phones */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (max-width: 640px) {
+  :root { --white-soft: rgba(255, 255, 255, 0.95); --step--1: 0.875rem; --gutter: 20px; }
+  .top { padding-block: 0; }
+  .top nav { gap: 0 4px; }
+  .top nav a { padding: 12px 8px; }
+  .hero { padding-top: 28px; }
+  .hero-copy { gap: 18px; }
+  .lede { max-width: none; font-size: 1.125rem; }
+  .cta-row { flex-direction: column; align-items: stretch; gap: 4px; text-align: center; }
+  .ghost { border-bottom: 0; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+  .figure { padding: 20px 10px 20px 0; }
+  .figure + .figure { padding-left: 14px; }
+  .figure:nth-child(3) { padding-left: 0; }
+  .figure b { font-size: clamp(1.3rem, 6.2vw, 1.75rem); white-space: nowrap; }
+  .widgets { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; gap: 16px; }
+  .widget { width: auto; height: auto; aspect-ratio: 1; }
+  footer { flex-direction: column; gap: 6px; }
+  footer a { padding-block: 12px; align-self: flex-start; }
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -269,7 +292,7 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
       <div class="hero-copy">
         <p class="label">Vidéosurveillance · France</p>
         <h2 class="hero-title">Sachez quand une caméra vous filme.</h2>
-        <p class="lede">KAMTO s'appuie sur plus de 70 000 caméras recensées en France. Dès que vous entrez dans le champ de l'une d'elles, il vous prévient, même téléphone verrouillé. Quand c'est le cas, il vous montre cette caméra, et seulement elle.</p>
+        <p class="lede">KAMTO s'appuie sur plus de 70 000 caméras recensées en France. Dès que vous entrez dans le champ de l'une d'elles, il vous prévient, même téléphone verrouillé. Quand c'est le cas, il vous montre cette caméra, et seulement elle.</p>
         <div class="cta-row">
           <span class="soon">Bientôt sur l'App Store</span>
           <a class="ghost" href="#fonctionnement">Comment ça marche</a>
@@ -332,10 +355,10 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
     </section>
 
     <div class="figures" role="list">
-      <div class="figure" role="listitem"><b>+ de 70 000</b><span>caméras recensées en France</span></div>
-      <div class="figure" role="listitem"><b>50–150 m</b><span>de périmètre autour de chacune, au choix</span></div>
-      <div class="figure" role="listitem"><b>24 h/24</b><span>même app fermée, téléphone verrouillé</span></div>
-      <div class="figure" role="listitem"><b>5</b><span>langues : FR, EN, DE, ES, IT</span></div>
+      <div class="figure" role="listitem"><b>+ de 70 000</b><span>caméras recensées en France</span></div>
+      <div class="figure" role="listitem"><b>50–150 m</b><span>de périmètre autour de chacune, au choix</span></div>
+      <div class="figure" role="listitem"><b>24 h/24</b><span>même app fermée, téléphone verrouillé</span></div>
+      <div class="figure" role="listitem"><b>5</b><span>langues : FR, EN, DE, ES, IT</span></div>
     </div>
 
     <section class="block" id="fonctionnement">
@@ -346,15 +369,15 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
       <ol class="steps">
         <li>
           <h3>KAMTO connaît les caméras</h3>
-          <p>Plus de 70 000 caméras recensées en France, chacune avec un périmètre de 50 à 150 m (75 m par défaut). L'app ne charge que celles qui sont autour de vous, et n'affiche que celle qui vous filme.</p>
+          <p>Plus de 70 000 caméras recensées en France, chacune avec un périmètre de 50 à 150 m (75 m par défaut). L'app ne charge que celles qui sont autour de vous, et n'affiche que celle qui vous filme.</p>
         </li>
         <li>
           <h3>Votre téléphone veille</h3>
-          <p>L'app suit votre position en arrière-plan. Pas besoin de la garder ouverte : elle continue de fonctionner téléphone verrouillé.</p>
+          <p>L'app suit votre position en arrière-plan. Pas besoin de la garder ouverte : elle continue de fonctionner téléphone verrouillé.</p>
         </li>
         <li>
           <h3>Vous êtes prévenu</h3>
-          <p>En entrant dans un périmètre : le widget passe au rouge, le téléphone vibre et une notification s'affiche. En sortant, tout repasse au vert.</p>
+          <p>En entrant dans un périmètre : le widget passe au rouge, le téléphone vibre et une notification s'affiche. En sortant, tout repasse au vert.</p>
         </li>
       </ol>
     </section>
@@ -368,7 +391,7 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
         <div class="widget-copy">
           <p class="label">Écran d'accueil</p>
           <h2>Rouge ou vert, d'un coup d'œil</h2>
-          <p>Le widget KAMTO devient rouge quand vous êtes à moins de 75 m d'une caméra connue (distance réglable), et vert le reste du temps. Il fonctionne aussi quand l'app est fermée.</p>
+          <p>Le widget KAMTO devient rouge quand vous êtes à moins de 75 m d'une caméra connue (distance réglable), et vert le reste du temps. Il fonctionne aussi quand l'app est fermée.</p>
         </div>
       </div>
     </section>
@@ -377,7 +400,7 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
     <section class="block" id="fonctions">
       <div class="block-head">
         <h2>Ce que fait l'app</h2>
-        <p>Une seule question, une réponse claire : est-ce qu'une caméra vous filme en ce moment ?</p>
+        <p>Une seule question, une réponse claire : est-ce qu'une caméra vous filme en ce moment ?</p>
       </div>
       <div class="features">
         <div class="feature">
@@ -393,12 +416,12 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
           <h3>Seulement autour de vous</h3>
-          <p>L'app ne demande au serveur que les caméras à environ 1 km de votre position, pour savoir si vous êtes dans leur champ.</p>
+          <p>L'app ne demande au serveur que les caméras à environ 1 km de votre position, pour savoir si vous êtes dans leur champ.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 5 9 7a9.6 9.6 0 0 1-2.3 3.3M6.2 6.2C4 7.7 3 10.6 3 12c0 2 4 7 9 7a9.3 9.3 0 0 0 4.4-1.1"/></svg>
           <h3>Seulement la caméra qui vous filme</h3>
-          <p>Quand vous êtes filmé, KAMTO affiche la caméra concernée. Il n'y a pas de carte de toutes les caméras : l'app ne sert pas à les repérer ni à les éviter.</p>
+          <p>Quand vous êtes filmé, KAMTO affiche la caméra concernée. Il n'y a pas de carte de toutes les caméras : l'app ne sert pas à les repérer ni à les éviter.</p>
         </div>
       </div>
     </section>
@@ -412,7 +435,7 @@ footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; 
 
   <footer>
     <span>© 2026 KAMTO</span>
-    <span>Données caméras : © contributeurs OpenStreetMap (ODbL), data.gouv.fr et données ouvertes des villes</span>
+    <span>Données caméras : © contributeurs OpenStreetMap (ODbL), data.gouv.fr et données ouvertes des villes</span>
     <a href="confidentialite.html">Confidentialité</a>
   </footer>
 </div>

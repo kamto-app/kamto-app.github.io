@@ -2,6 +2,7 @@
 <html lang="fr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8E8E93">
 <title>KAMTO · Politique de confidentialité</title>
 <style>
 :root {
@@ -85,6 +86,19 @@ p { margin: 0; }
 .policy li + li { margin-top: 6px; }
 .policy strong { color: var(--white); }
 .back { display: inline-block; margin-top: 40px; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--white); }
+footer { padding-block: 28px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--step--1); color: var(--white-soft); }
+
+/* Phones */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (max-width: 640px) {
+  :root { --white-soft: rgba(255, 255, 255, 0.95); --step--1: 0.875rem; --gutter: 20px; }
+  .policy { padding-top: 16px; }
+  .policy h2 { font-size: 2.125rem; margin-top: 8px; }
+  .policy a { display: inline-block; padding-block: 10px; margin-block: -10px; overflow-wrap: anywhere; }
+  .policy .back { margin-top: 28px; }
+  footer { flex-direction: column; gap: 6px; }
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -102,25 +116,25 @@ p { margin: 0; }
   </a>
 
   <main class="policy">
-    <p class="label">Mise à jour : 27 décembre 2026</p>
+    <p class="label">Mise à jour : 27 décembre 2026</p>
     <h2>Politique de confidentialité</h2>
     <p>KAMTO vous prévient quand vous êtes dans le champ d'une caméra de vidéosurveillance connue, en France. Cette page explique quelles données l'app utilise, pourquoi, et ce qu'elle n'en fait pas.</p>
 
     <h3>En bref</h3>
     <ul>
-      <li><strong>Pas de compte</strong> : l'app s'utilise sans inscription.</li>
-      <li><strong>Le calcul se fait sur votre téléphone.</strong> Le serveur reçoit seulement une zone autour de vous (environ 2 km de côté pour l'app, environ 700 m pour le widget), pour renvoyer les caméras de cette zone, et ne la conserve pas.</li>
-      <li><strong>Pas de publicité, pas de revente, pas de suivi</strong> : aucune donnée n'est vendue ni partagée, et l'app ne contient aucun outil de mesure d'audience.</li>
+      <li><strong>Pas de compte</strong> : l'app s'utilise sans inscription.</li>
+      <li><strong>Le calcul se fait sur votre téléphone.</strong> Le serveur reçoit seulement une zone autour de vous (environ 2 km de côté pour l'app, environ 700 m pour le widget), pour renvoyer les caméras de cette zone, et ne la conserve pas.</li>
+      <li><strong>Pas de publicité, pas de revente, pas de suivi</strong> : aucune donnée n'est vendue ni partagée, et l'app ne contient aucun outil de mesure d'audience.</li>
     </ul>
 
     <h3>Votre position</h3>
-    <p>L'app utilise votre position pour savoir si vous êtes à moins de 50 à 150 m d'une caméra connue (75 m par défaut, réglable dans l'app). Ce calcul se fait sur votre téléphone.</p>
-    <p>Pour connaître les caméras autour de vous, l'app envoie à notre serveur les coordonnées d'un carré d'environ 2 km de côté autour de votre position, au moment où vous ouvrez l'app puis chaque fois que vous vous déplacez d'environ 400 m, y compris en arrière-plan si vous l'avez autorisé. Cette zone est centrée sur votre position : elle indique donc à peu près où vous êtes. Le serveur s'en sert uniquement pour répondre avec la liste des caméras de cette zone, puis ne la conserve pas et ne l'associe à aucun identifiant.</p>
-    <p>Si vous autorisez la localisation « Toujours », iOS peut réveiller l'app en arrière-plan quand vous entrez ou sortez de la zone d'une caméra, ou quand vous vous êtes déplacé, afin de mettre à jour la notification et le widget. Vous pouvez à tout moment passer à « Lorsque l'app est active » ou retirer l'accès dans Réglages &gt; Confidentialité &gt; Service de localisation &gt; KAMTO.</p>
+    <p>L'app utilise votre position pour savoir si vous êtes à moins de 50 à 150 m d'une caméra connue (75 m par défaut, réglable dans l'app). Ce calcul se fait sur votre téléphone.</p>
+    <p>Pour connaître les caméras autour de vous, l'app envoie à notre serveur les coordonnées d'un carré d'environ 2 km de côté autour de votre position, au moment où vous ouvrez l'app puis chaque fois que vous vous déplacez d'environ 400 m, y compris en arrière-plan si vous l'avez autorisé. Cette zone est centrée sur votre position : elle indique donc à peu près où vous êtes. Le serveur s'en sert uniquement pour répondre avec la liste des caméras de cette zone, puis ne la conserve pas et ne l'associe à aucun identifiant.</p>
+    <p>Si vous autorisez la localisation « Toujours », iOS peut réveiller l'app en arrière-plan quand vous entrez ou sortez de la zone d'une caméra, ou quand vous vous êtes déplacé, afin de mettre à jour la notification et le widget. Vous pouvez à tout moment passer à « Lorsque l'app est active » ou retirer l'accès dans Réglages &gt; Confidentialité &gt; Service de localisation &gt; KAMTO.</p>
 
     <h3>Notifications et widget</h3>
-    <p>Les notifications « vous êtes dans le champ d'une caméra » sont créées sur votre téléphone. Elles ne passent par aucun serveur.</p>
-    <p>Le widget affiche l'état transmis par l'app. Quand l'app n'a pas donné d'état récent, il le vérifie lui-même : si vous avez autorisé la localisation pour les widgets, il utilise votre position et demande à notre serveur les caméras d'une zone d'environ 700 m de côté autour de vous. Comme pour l'app, cette zone n'est ni conservée ni associée à un identifiant. Seuls l'état « observé » ou « non observé », son heure et vos réglages sont gardés sur votre téléphone, jamais votre position.</p>
+    <p>Les notifications « vous êtes dans le champ d'une caméra » sont créées sur votre téléphone. Elles ne passent par aucun serveur.</p>
+    <p>Le widget affiche l'état transmis par l'app. Quand l'app n'a pas donné d'état récent, il le vérifie lui-même : si vous avez autorisé la localisation pour les widgets, il utilise votre position et demande à notre serveur les caméras d'une zone d'environ 700 m de côté autour de vous. Comme pour l'app, cette zone n'est ni conservée ni associée à un identifiant. Seuls l'état « observé » ou « non observé », son heure et vos réglages sont gardés sur votre téléphone, jamais votre position.</p>
 
     <h3>Carte</h3>
     <p>Le fond de carte affiché dans l'app est fourni par Apple (Plans). Pour l'afficher, votre iPhone demande à Apple la zone visible à l'écran, selon la politique de confidentialité d'Apple.</p>
@@ -129,10 +143,10 @@ p { margin: 0; }
     <p>Comme tout serveur web, le nôtre reçoit l'adresse IP de l'appareil qui l'interroge. Elle sert uniquement à acheminer la réponse et à protéger le service contre les abus. Elle n'est pas associée à votre position et n'est pas conservée au-delà de ce qui est nécessaire à ces fins.</p>
 
     <h3>Données des caméras</h3>
-    <p>L'app couvre uniquement la France, avec plus de 70 000 caméras recensées. Leurs emplacements proviennent de données ouvertes : OpenStreetMap (© contributeurs OpenStreetMap, licence ODbL), data.gouv.fr et les données ouvertes de villes (Licence Ouverte, et ODbL pour Montpellier). Ils peuvent être incomplets ou décalés de quelques mètres.</p>
+    <p>L'app couvre uniquement la France, avec plus de 70 000 caméras recensées. Leurs emplacements proviennent de données ouvertes : OpenStreetMap (© contributeurs OpenStreetMap, licence ODbL), data.gouv.fr et les données ouvertes de villes (Licence Ouverte, et ODbL pour Montpellier). Ils peuvent être incomplets ou décalés de quelques mètres.</p>
 
     <h3>Vos droits</h3>
-    <p>Conformément au RGPD, vous pouvez nous demander l'accès à vos données, leur rectification ou leur effacement. KAMTO ne conservant aucune donnée personnelle liée à vous sur son serveur, la plupart de ces demandes se résolvent en supprimant l'app. Pour toute question : <strong><a href="mailto:antoinedenton@gmail.com">antoinedenton@gmail.com</a></strong>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    <p>Conformément au RGPD, vous pouvez nous demander l'accès à vos données, leur rectification ou leur effacement. KAMTO ne conservant aucune donnée personnelle liée à vous sur son serveur, la plupart de ces demandes se résolvent en supprimant l'app. Pour toute question : <strong><a href="mailto:antoinedenton@gmail.com">antoinedenton@gmail.com</a></strong>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
 
     <h3>Enfants</h3>
     <p>KAMTO ne s'adresse pas spécifiquement aux enfants et ne collecte sciemment aucune donnée les concernant.</p>
@@ -145,7 +159,7 @@ p { margin: 0; }
 
   <footer>
     <span>© 2026 KAMTO</span>
-    <span>Données caméras : © contributeurs OpenStreetMap (ODbL), data.gouv.fr et données ouvertes des villes</span>
+    <span>Données caméras : © contributeurs OpenStreetMap (ODbL), data.gouv.fr et données ouvertes des villes</span>
   </footer>
 </div>
 </html>
