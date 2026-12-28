@@ -117,7 +117,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   </a>
 
   <main class="policy">
-    <p class="label">Mise à jour : 27 décembre 2026</p>
+    <p class="label">Mise à jour : 28 décembre 2026</p>
     <h2>Politique de confidentialité</h2>
     <p>KAMTO vous prévient quand vous êtes dans la zone d'une caméra de vidéosurveillance connue, en France. Cette page explique quelles données l'app utilise, pourquoi, et ce qu'elle n'en fait pas.</p>
 
@@ -125,7 +125,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <ul>
       <li><strong>Pas de compte</strong> : l'app s'utilise sans inscription.</li>
       <li><strong>Le calcul se fait sur votre téléphone.</strong> Votre position exacte n'est jamais envoyée. Le serveur reçoit seulement un secteur fixe d'environ 3 km de côté, pour renvoyer les caméras qui s'y trouvent, et ne le conserve pas.</li>
-      <li><strong>Suivi en arrière-plan limité</strong> : avec la localisation « Toujours », l'app suit votre position en continu seulement près d'une caméra connue.</li>
+      <li><strong>Pas de suivi continu en arrière-plan</strong> : avec la localisation « Toujours », iOS réveille l'app seulement à certains moments, par exemple à l'approche d'une caméra connue.</li>
       <li><strong>Pas de publicité, pas de revente, pas de pistage publicitaire</strong> : aucune donnée n'est vendue ni partagée, et l'app ne contient aucun outil de mesure d'audience.</li>
     </ul>
 
@@ -134,21 +134,22 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <p>Pour connaître les caméras autour de vous, l'app demande à notre serveur celles d'un secteur d'environ 3 km de côté qui contient votre position. Les secteurs sont découpés d'avance sur une grille fixe : ils ne sont pas centrés sur vous, et votre position exacte n'est jamais envoyée. Le secteur demandé indique tout de même où vous êtes à environ 1 km près.</p>
     <p>Cette demande part quand l'app démarre, puis quand vous changez de case sur la grille (environ 1 km), y compris en arrière-plan si vous avez autorisé la localisation « Toujours ». Le serveur s'en sert uniquement pour répondre avec la liste des caméras du secteur, puis ne le conserve pas et ne l'associe à aucun identifiant.</p>
 
-    <h3>Suivi en arrière-plan</h3>
-    <p>Ce suivi n'existe que si vous autorisez la localisation « Toujours ». Il sert à vous prévenir au moment où vous entrez dans la zone d'une caméra ou en sortez, même quand l'app est fermée.</p>
+    <h3>Votre position en arrière-plan</h3>
+    <p>L'app utilise votre position en arrière-plan seulement si vous autorisez la localisation « Toujours ». Cela sert à vous prévenir quand vous entrez dans la zone d'une caméra ou en sortez, même quand l'app est fermée.</p>
+    <p><strong>L'app ne suit pas votre position en continu en arrière-plan.</strong> iOS la réveille quand :</p>
     <ul>
-      <li><strong>Loin des caméras connues</strong>, l'app ne suit pas votre position en continu en arrière-plan. iOS la réveille seulement quand vous approchez d'une caméra ou quand vous vous êtes déplacé.</li>
-      <li><strong>Près d'une caméra connue</strong> (à environ 150 à 210 m, selon la distance d'alerte choisie), l'app suit votre position en continu.</li>
-      <li><strong>Le suivi s'arrête</strong> quand vous vous éloignez. Il se met aussi en pause si vous restez au même endroit quelques minutes, et reprend quand vous repartez.</li>
+      <li>vous approchez d'une caméra connue ou vous en éloignez (à environ 150 à 210 m, selon la distance d'alerte choisie) ;</li>
+      <li>vous entrez dans la zone d'une caméra ou en sortez ;</li>
+      <li>vous vous êtes déplacé de quelques centaines de mètres, pour préparer les caméras suivantes.</li>
     </ul>
-    <p>Les positions de ce suivi sont analysées sur votre téléphone et l'app n'en garde pas l'historique. Le seul envoi lié à ce suivi reste la demande de caméras décrite plus haut : elle continue pendant le suivi, quand vous changez de case sur la grille.</p>
-    <p>Pour pouvoir réveiller l'app, iOS garde sur votre téléphone quelques zones à surveiller : autour des caméras les plus proches, autour de votre dernière position prise en compte et, pendant une pause, autour de l'endroit où vous vous êtes arrêté. Ces zones ne sont pas envoyées à notre serveur.</p>
-    <p>Vous pouvez à tout moment passer à « Lorsque l'app est active » ou retirer l'accès dans Réglages &gt; Confidentialité et sécurité &gt; Service de localisation &gt; KAMTO. Le suivi en arrière-plan s'arrête alors.</p>
+    <p>L'app relève alors votre position précise pendant quelques instants, l'analyse sur votre téléphone, puis se rendort. Elle ne garde pas l'historique de vos positions. Le seul envoi lié à ces réveils est la demande de caméras décrite plus haut, quand vous changez de case sur la grille.</p>
+    <p>Pour pouvoir réveiller l'app, iOS garde sur votre téléphone quelques zones à surveiller : autour des caméras les plus proches et autour de votre dernière position prise en compte. Ces zones ne sont pas envoyées à notre serveur.</p>
+    <p>Vous pouvez à tout moment passer à « Lorsque l'app est active » ou retirer l'accès dans Réglages &gt; Confidentialité et sécurité &gt; Service de localisation &gt; KAMTO. L'app n'utilise alors plus votre position en arrière-plan.</p>
 
     <h3>Notifications, widget et Activité en direct</h3>
     <p>Les notifications d'entrée et de sortie de zone sont créées sur votre téléphone. Elles ne passent par aucun serveur.</p>
-    <p>Le widget affiche l'état transmis par l'app. Quand l'app n'a pas donné d'état récent, il le vérifie lui-même : si vous avez autorisé la localisation pour les widgets, il utilise votre position et demande à notre serveur les caméras du même secteur d'environ 3 km que l'app. Ce secteur n'est ni conservé ni associé à un identifiant. L'état « observé » ou « non observé », son heure et vos réglages sont gardés sur votre téléphone.</p>
-    <p>L'Activité en direct affiche ce même état sur l'écran verrouillé et dans la Dynamic Island. Elle demande la localisation « Toujours » et vous pouvez la désactiver dans les réglages de KAMTO. L'app la met à jour directement sur votre téléphone : elle n'envoie rien à notre serveur et ne contient pas votre position.</p>
+    <p>Les widgets affichent l'état transmis par l'app. iOS les met à jour quand il le permet, et quand vous ouvrez KAMTO. Quand l'app n'a pas donné d'état récent, un widget le vérifie lui-même : si vous avez autorisé la localisation pour les widgets, il utilise votre position et demande à notre serveur les caméras du même secteur d'environ 3 km que l'app. Ce secteur n'est ni conservé ni associé à un identifiant. L'état « observé » ou « non observé », son heure et vos réglages sont gardés sur votre téléphone.</p>
+    <p>L'Activité en direct affiche ce même état sur l'écran verrouillé et dans la Dynamic Island. Elle démarre quand vous ouvrez KAMTO. Elle demande la localisation « Toujours » et vous pouvez la désactiver dans les réglages de KAMTO. L'app la met à jour directement sur votre téléphone : elle n'envoie rien à notre serveur et ne contient pas votre position.</p>
 
     <h3>Carte</h3>
     <p>Le fond de carte affiché dans l'app est fourni par Apple (Plans). Pour l'afficher, votre iPhone demande à Apple la zone visible à l'écran, selon la politique de confidentialité d'Apple.</p>

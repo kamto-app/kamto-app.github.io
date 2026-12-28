@@ -164,16 +164,20 @@ p { margin: 0; }
 .notif .head { display: flex; justify-content: space-between; gap: 2cqw; }
 .notif .head b { font-weight: 600; }
 .notif .head span { color: rgba(60, 60, 67, 0.6); }
-/* Home-screen widget next to the phone, in sync with the walk */
+/* Live Activity banner over the phone, in sync with the walk */
 .phone .live-widget {
-  position: absolute; z-index: 5; left: -20%; top: 60%; width: 46%; aspect-ratio: 1; border-radius: 22%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%;
+  position: absolute; z-index: 5; left: -22%; top: 66%; width: 96%; border-radius: 22px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px; text-align: left; line-height: 1.25;
   background: #1C1C1E; color: var(--white); box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.55);
   font-weight: 600; font-size: clamp(11px, 1.1vw, 14px);
 }
-.phone .live-widget svg { width: 66%; height: 55%; color: #43A047; transition: color 0.35s; }
-.phone .live-widget.in svg { color: #E53935; }
-@media (max-width: 900px) { .phone .live-widget { left: -10%; } }
+.phone .live-widget svg { width: 44px; height: 37px; flex: none; }
+.phone .live-widget svg, .phone .live-widget b { color: #43A047; transition: color 0.35s; }
+.phone .live-widget.in svg, .phone .live-widget.in b { color: #E53935; }
+.phone .live-widget b, .phone .live-widget small { display: block; }
+.phone .live-widget b { font-size: 1.2em; }
+.phone .live-widget small { font-size: 0.95em; font-weight: 500; opacity: 0.85; }
+@media (max-width: 900px) { .phone .live-widget { left: -8%; } }
 @media (prefers-reduced-motion: reduce) { .notif, .phone .live-widget svg { transition: none; } }
 .device figcaption { font-size: var(--step--1); color: var(--white-soft); text-align: center; max-width: 36ch; }
 
@@ -229,6 +233,16 @@ section.block { padding-block: clamp(48px, 7vw, 96px); border-bottom: 1px solid 
   box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.6);
 }
 .lock-in { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6cqw; }
+.lock-row.first { margin-top: 0; }
+.lock-in.act { justify-content: space-between; padding: 12cqw 5cqw 6cqw; }
+.activity { width: 100%; display: flex; align-items: center; gap: 3.5cqw; padding: 4.5cqw 4.5cqw; border-radius: 7cqw; background: #1C1C1E; text-align: left; }
+.activity svg { width: 17cqw; height: 14cqw; flex: none; }
+.activity span { flex: 1; min-width: 0; }
+.activity b { display: block; font-size: 6.4cqw; line-height: 1.2; white-space: nowrap; }
+.activity small { display: block; font-size: 4.5cqw; line-height: 1.25; opacity: 0.85; }
+.activity i { align-self: flex-start; font-style: normal; font-size: 3.6cqw; line-height: 1.4; text-align: right; opacity: 0.6; }
+.activity.in svg, .activity.in b { color: #E53935; }
+.activity.out svg, .activity.out b { color: #43A047; }
 .lock .inline { display: flex; align-items: center; justify-content: center; gap: 1.6cqw; font-size: 5.6cqw; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .lock .inline svg { width: 7cqw; height: 6cqw; }
 .lock .time { font-size: 29cqw; font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
@@ -291,7 +305,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   footer { flex-direction: column; gap: 6px; }
   footer a { padding-block: 12px; align-self: flex-start; }
 }
-@media (max-width: 380px) { .top nav { flex-wrap: nowrap; justify-content: space-between; gap: 6px; } .top nav a { font-size: 0.8125rem; padding-inline: 0; } }
+@media (max-width: 400px) { .top nav { flex-wrap: nowrap; justify-content: space-between; gap: 6px; } .top nav a { font-size: 0.8125rem; padding-inline: 0; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -320,7 +334,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   <header class="top">
     <nav aria-label="Sections">
       <a href="#fonctionnement">Fonctionnement</a>
-      <a href="#widget">Widget</a>
+      <a href="#activite">Alertes</a>
       <a href="#fonctions">Fonctions</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -331,7 +345,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="hero-copy">
         <p class="label">Vidéosurveillance · France</p>
         <h2 class="hero-title">Sachez quand une caméra vous filme.</h2>
-        <p class="lede">KAMTO s'appuie sur plus de 70 000 caméras recensées en France. Dès que vous entrez dans la zone de l'une d'elles, il vous prévient, même téléphone verrouillé. Quand c'est le cas, il vous montre cette caméra, et seulement elle.</p>
+        <p class="lede">KAMTO s'appuie sur plus de 70 000 caméras recensées en France. Quand vous entrez dans la zone de l'une d'elles, il vous prévient, même téléphone verrouillé. Dans l'app, il vous montre alors cette caméra, et seulement elle.</p>
         <div class="cta-row">
           <span class="soon">Bientôt sur l'App Store</span>
           <a class="ghost" href="#fonctionnement">Comment ça marche</a>
@@ -387,9 +401,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             </div>
             <div class="homebar" aria-hidden="true"></div>
           </div>
-          <div class="live-widget" id="live-widget" aria-hidden="true"><svg><use href="#cam"/></svg><span id="live-widget-label">Non observé</span></div>
+          <div class="live-widget" id="live-widget" aria-hidden="true"><svg><use id="live-widget-cam" href="#cam-off"/></svg><span><b id="live-widget-label">Non observé</b><small id="live-widget-detail">Aucune caméra à proximité</small></span></div>
         </div>
-        <figcaption>La caméra du widget passe au rouge quand vous entrez dans le périmètre d'une caméra, et au vert quand vous en sortez.</figcaption>
+        <figcaption>L'Activité en direct, sur l'écran verrouillé, passe au rouge quand vous entrez dans la zone d'une caméra, et au vert quand vous en sortez.</figcaption>
       </figure>
     </section>
 
@@ -403,7 +417,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <section class="block" id="fonctionnement">
       <div class="block-head">
         <h2>Comment ça marche</h2>
-        <p>On croise des dizaines de caméras par jour sans les voir. KAMTO les repère pour vous et vous dit, au moment où ça arrive, que vous êtes dans leur zone.</p>
+        <p>On croise des dizaines de caméras par jour sans les voir. KAMTO connaît leur emplacement et vous prévient quand vous entrez dans leur zone.</p>
       </div>
       <ol class="steps">
         <li>
@@ -412,13 +426,41 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         </li>
         <li>
           <h3>Votre téléphone veille</h3>
-          <p>Avec la localisation « Toujours », pas besoin de garder l'app ouverte : elle se réveille à l'approche d'une caméra connue, même téléphone verrouillé. Loin des caméras, elle ne suit pas votre position en continu.</p>
+          <p>Avec la localisation « Toujours », pas besoin de garder l'app ouverte : iOS la réveille à l'approche d'une caméra connue, même téléphone verrouillé. Elle ne suit pas votre position en continu en arrière-plan.</p>
         </li>
         <li>
           <h3>Vous êtes prévenu</h3>
-          <p>En entrant dans un périmètre : le widget passe au rouge, le téléphone vibre et une notification s'affiche. En sortant, tout repasse au vert.</p>
+          <p>En entrant dans la zone d'une caméra, l'Activité en direct passe au rouge sur l'écran verrouillé et une notification s'affiche. En sortant, elle repasse au vert et une autre notification vous le dit.</p>
         </li>
       </ol>
+    </section>
+
+    <section class="block" id="activite">
+      <div class="lock-row first">
+        <div class="widget-copy">
+          <p class="label">Activité en direct</p>
+          <h2>Rouge ou vert, sans déverrouiller</h2>
+          <p>Un bandeau KAMTO reste sur l'écran verrouillé et dans la Dynamic Island. Il passe au rouge quand vous entrez dans la zone d'une caméra connue, et au vert quand vous en sortez, même app fermée.</p>
+          <p>Il s'affiche quand vous ouvrez KAMTO. iOS l'arrête au bout de quelques heures : rouvrez l'app pour le faire revenir. Les notifications, elles, continuent.</p>
+          <p>Il demande la localisation « Toujours » et se désactive dans les réglages de KAMTO.</p>
+        </div>
+        <div class="locks">
+          <figure class="lock">
+            <div class="lock-screen" aria-hidden="true"><div class="lock-in act">
+              <div class="time">9:41</div>
+              <div class="activity in"><svg><use href="#cam"/></svg><span><b>Observé</b><small>Une caméra peut vous filmer</small></span><i>KAMTO<br>9:41</i></div>
+            </div></div>
+            <figcaption>En entrant dans la zone d'une caméra</figcaption>
+          </figure>
+          <figure class="lock">
+            <div class="lock-screen" aria-hidden="true"><div class="lock-in act">
+              <div class="time">9:41</div>
+              <div class="activity out"><svg><use href="#cam-off"/></svg><span><b>Non observé</b><small>Aucune caméra à proximité</small></span><i>KAMTO<br>9:41</i></div>
+            </div></div>
+            <figcaption>En sortant de la zone</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section class="block" id="widget">
@@ -428,16 +470,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
           <div class="widget out"><svg aria-hidden="true"><use href="#cam"/></svg><span>Non observé</span></div>
         </div>
         <div class="widget-copy">
-          <p class="label">Écran d'accueil</p>
-          <h2>Rouge ou vert, d'un coup d'œil</h2>
-          <p>La caméra du widget KAMTO devient rouge quand vous êtes à moins de 75 m d'une caméra connue (distance réglable), et verte le reste du temps. Il fonctionne aussi quand l'app est fermée.</p>
+          <p class="label">Widgets · Écran d'accueil</p>
+          <h2>Un rappel sur l'écran d'accueil</h2>
+          <p>La caméra du widget KAMTO devient rouge quand vous êtes à moins de 75 m d'une caméra connue (distance réglable), et verte le reste du temps.</p>
+          <p>iOS décide du moment où les widgets se mettent à jour : ils peuvent donc avoir du retard. Ils se mettent aussi à jour quand vous ouvrez KAMTO. Pour être prévenu à l'entrée d'une zone, comptez sur l'Activité en direct et la notification.</p>
         </div>
       </div>
       <div class="lock-row" id="ecran-verrouille">
         <div class="widget-copy">
-          <p class="label">Écran verrouillé</p>
-          <h2>Sans même déverrouiller</h2>
-          <p>KAMTO s'ajoute aussi à l'écran verrouillé de votre iPhone. iOS y affiche les widgets d'une seule teinte, alors c'est la forme qui répond : caméra pleine, vous êtes observé ; caméra barrée, vous ne l'êtes pas.</p>
+          <p class="label">Widgets · Écran verrouillé</p>
+          <h2>Aussi en petit format</h2>
+          <p>Les widgets s'ajoutent aussi à l'écran verrouillé de votre iPhone, avec le même délai possible. iOS y affiche les widgets d'une seule teinte, alors c'est la forme qui répond : caméra pleine, vous êtes observé ; caméra barrée, vous ne l'êtes pas.</p>
           <ul class="formats">
             <li><b>Rond</b> : la caméra seule.</li>
             <li><b>Rectangle</b> : la caméra, l'état et une courte explication.</li>
@@ -476,17 +519,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
           <h3>Alertes en arrière-plan</h3>
-          <p>Une notification et une vibration quand vous entrez ou sortez d'un périmètre, même téléphone verrouillé.</p>
+          <p>Une notification quand vous entrez dans la zone d'une caméra ou en sortez, même téléphone verrouillé.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-          <h3>Widget rouge ou vert</h3>
-          <p>Sur l'écran d'accueil ou l'écran verrouillé, un coup d'œil suffit pour savoir si vous êtes filmé.</p>
+          <h3>Activité en direct</h3>
+          <p>Rouge ou verte sur l'écran verrouillé, elle suit vos entrées et vos sorties. Des widgets la complètent.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
           <h3>Seulement autour de vous</h3>
-          <p>L'app ne demande au serveur que les caméras d'un secteur d'environ 3 km autour de vous. Votre position exacte n'est jamais envoyée.</p>
+          <p>L'app ne demande au serveur que les caméras d'un secteur d'environ 3 km autour de vous. Votre position exacte n'est jamais envoyée : ce secteur indique seulement où vous êtes à environ 1 km près.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 5 9 7a9.6 9.6 0 0 1-2.3 3.3M6.2 6.2C4 7.7 3 10.6 3 12c0 2 4 7 9 7a9.3 9.3 0 0 0 4.4-1.1"/></svg>
@@ -518,7 +561,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 <script>
 (() => {
-  // Zone status → app screen + notification + widget, like LocationService / WidgetState.
+  // Zone status → app screen + notification + Live Activity, like LocationService.
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const app = document.getElementById("app-map");
   const title = document.getElementById("status-title"), detail = document.getElementById("status-detail");
@@ -531,6 +574,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     app.classList.toggle("in", z);
     widget.classList.toggle("in", z);
     widgetLabel.textContent = z ? "Observé" : "Non observé";
+    document.getElementById("live-widget-detail").textContent = z ? "Une caméra peut vous filmer" : "Aucune caméra à proximité";
+    document.getElementById("live-widget-cam").setAttribute("href", z ? "#cam" : "#cam-off");
     title.textContent = z ? "Vous êtes dans la zone d'une caméra" : "Aucune caméra à proximité";
     detail.textContent = z ? "Vous êtes probablement filmé en ce moment" : "Vous êtes hors du périmètre des caméras connues";
     if (!announce) return;
@@ -560,7 +605,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   function render() {
     cancelAnimationFrame(frame);
     start = 0;
-    // Still frame: inside a camera zone, widget red.
+    // Still frame: inside a camera zone, Live Activity red.
     if (reduce.matches) walkTo(6, false);
     else { walkTo(reach, false); frame = requestAnimationFrame(step); }
   }
