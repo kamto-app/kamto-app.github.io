@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#8E8E93">
 <title>KAMTO</title>
 <style>
-/* Layout: the app's grey splash screen, extended into a page — white type on systemGray, hero pairs the pitch with an iPhone showing the app's map and status banner, its alerts and the red/green widget, white hairline-ruled sections. Single look in every theme. */
+/* Layout: the app's grey splash screen, extended into a page — white type on systemGray, hero pairs the pitch with an iPhone showing the app's map and status banner, the Live Activity and the red/green widget, white hairline-ruled sections. Single look in every theme. */
 :root {
   --grey: #8E8E93;          /* iOS systemGray, same as the app's splash */
   --grey-dark: #7A7A80;     /* map blocks, widget shadow */
@@ -148,22 +148,6 @@ p { margin: 0; }
   .app-map .watch, .app-map .badge { transition: none; }
 }
 .homebar { position: absolute; z-index: 3; bottom: 2.4cqw; left: 50%; transform: translateX(-50%); width: 36cqw; height: 1.4cqw; border-radius: 999px; background: #000000; }
-/* iOS notification, posted by the app on every zone change */
-.notif {
-  position: absolute; z-index: 4; top: 12.5cqw; left: 3cqw; right: 3cqw;
-  display: flex; gap: 3cqw; align-items: center; padding: 3.4cqw; border-radius: 6cqw;
-  background: rgba(245, 245, 245, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 2cqw 8cqw rgba(0, 0, 0, 0.22);
-  transform: translateY(-160%); opacity: 0; transition: transform 0.45s cubic-bezier(.2, .9, .3, 1.1), opacity 0.3s;
-}
-.notif.show { transform: none; opacity: 1; }
-.notif .ico { width: 10cqw; height: 10cqw; border-radius: 2.4cqw; background: #000000; color: #FFFFFF; display: grid; place-items: center; flex: none; position: relative; }
-.notif .ico svg { width: 80%; height: 80%; }
-.notif .ico::after { content: ""; position: absolute; top: 12%; right: 12%; width: 16%; aspect-ratio: 1; border-radius: 50%; background: #FF3B30; }
-.notif .txt { min-width: 0; flex: 1; font-size: 3.9cqw; line-height: 1.3; }
-.notif .head { display: flex; justify-content: space-between; gap: 2cqw; }
-.notif .head b { font-weight: 600; }
-.notif .head span { color: rgba(60, 60, 67, 0.6); }
 /* Live Activity banner over the phone, in sync with the walk */
 .phone .live-widget {
   position: absolute; z-index: 5; left: -22%; top: 66%; width: 96%; border-radius: 22px; padding: 12px 14px;
@@ -178,7 +162,7 @@ p { margin: 0; }
 .phone .live-widget b { font-size: 1.2em; }
 .phone .live-widget small { font-size: 0.95em; font-weight: 500; opacity: 0.85; }
 @media (max-width: 900px) { .phone .live-widget { left: -8%; } }
-@media (prefers-reduced-motion: reduce) { .notif, .phone .live-widget svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .phone .live-widget svg { transition: none; } }
 .device figcaption { font-size: var(--step--1); color: var(--white-soft); text-align: center; max-width: 36ch; }
 
 /* Figures */
@@ -216,7 +200,7 @@ section.block { padding-block: clamp(48px, 7vw, 96px); border-bottom: 1px solid 
   gap: 4px; color: var(--white); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.5);
 }
 .widget svg { width: 66%; height: 55%; }
-.widget span { font-weight: 700; font-size: 0.9rem; }
+.widget span { font-weight: 700; font-size: clamp(0.75rem, 3.6vw, 0.875rem); white-space: nowrap; }
 .widget { background: #1C1C1E; }
 .widget.in svg { color: #E53935; }
 .widget.out svg { color: #43A047; }
@@ -236,21 +220,21 @@ section.block { padding-block: clamp(48px, 7vw, 96px); border-bottom: 1px solid 
 .lock-row.first { margin-top: 0; }
 .lock-in.act { justify-content: space-between; padding: 12cqw 5cqw 6cqw; }
 .activity { width: 100%; display: flex; align-items: center; gap: 3.5cqw; padding: 4.5cqw 4.5cqw; border-radius: 7cqw; background: #1C1C1E; text-align: left; }
-.activity svg { width: 17cqw; height: 14cqw; flex: none; }
+.activity svg { width: 15cqw; height: 12.5cqw; flex: none; }
 .activity span { flex: 1; min-width: 0; }
-.activity b { display: block; font-size: 6.4cqw; line-height: 1.2; white-space: nowrap; }
-.activity small { display: block; font-size: 4.5cqw; line-height: 1.25; opacity: 0.85; }
-.activity i { align-self: flex-start; font-style: normal; font-size: 3.6cqw; line-height: 1.4; text-align: right; opacity: 0.6; }
+.activity b { display: block; font-size: 5.3cqw; line-height: 1.2; white-space: nowrap; }
+.activity small { display: block; font-size: 4.1cqw; line-height: 1.25; opacity: 0.85; }
+.activity i { align-self: flex-start; font-style: normal; font-size: 3.1cqw; line-height: 1.5; text-align: right; opacity: 0.6; }
 .activity.in svg, .activity.in b { color: #E53935; }
 .activity.out svg, .activity.out b { color: #43A047; }
-.lock .inline { display: flex; align-items: center; justify-content: center; gap: 1.6cqw; font-size: 5.6cqw; font-weight: 600; line-height: 1.2; white-space: nowrap; }
-.lock .inline svg { width: 7cqw; height: 6cqw; }
+.lock .inline { display: flex; align-items: center; justify-content: center; gap: 1.4cqw; font-size: 4.9cqw; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.lock .inline svg { width: 6cqw; height: 5cqw; }
 .lock .time { font-size: 29cqw; font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .lock .slots { display: flex; align-items: center; justify-content: space-between; gap: 4cqw; width: 100%; margin-top: 5cqw; }
 .lock .rect { display: flex; align-items: center; gap: 3cqw; min-width: 0; text-align: left; }
 .lock .rect svg { width: 13cqw; height: 11cqw; flex: none; }
-.lock .rect b { display: block; font-size: 6cqw; font-weight: 600; line-height: 1.2; white-space: nowrap; }
-.lock .rect small { display: block; font-size: 4.6cqw; line-height: 1.25; opacity: 0.85; }
+.lock .rect b { display: block; font-size: 5.2cqw; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.lock .rect small { display: block; font-size: 4.2cqw; line-height: 1.25; opacity: 0.85; }
 .lock .circ { width: 20cqw; height: 20cqw; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.2); }
 .lock .circ svg { width: 13cqw; height: 11cqw; }
 .formats { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--white-soft); }
@@ -344,8 +328,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <section class="hero">
       <div class="hero-copy">
         <p class="label">Vidéosurveillance · France</p>
-        <h2 class="hero-title">Sachez quand une caméra vous filme.</h2>
-        <p class="lede">KAMTO s'appuie sur plus de 70 000 caméras recensées en France. Quand vous entrez dans la zone de l'une d'elles, il vous prévient, même téléphone verrouillé. Dans l'app, il vous montre alors cette caméra, et seulement elle.</p>
+        <h2 class="hero-title">Sachez quand vous entrez dans le périmètre d'une caméra.</h2>
+        <p class="lede">KAMTO s'appuie sur plus de 70 000 caméras recensées en France. Quand vous entrez dans le périmètre de l'une d'elles, il vous prévient, même téléphone verrouillé. Dans l'app, il vous montre alors la caméra la plus proche, et seulement elle.</p>
         <div class="cta-row">
           <span class="soon">Bientôt sur l'App Store</span>
           <a class="ghost" href="#fonctionnement">Comment ça marche</a>
@@ -355,7 +339,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <figure class="device">
         <div class="phone">
           <div class="screen">
-            <div class="app-map" id="app-map" role="img" aria-label="Écran de KAMTO : une carte centrée sur votre position, un point bleu entouré d'une onde radar. Le bandeau vert indique « Aucune caméra à proximité ». Quand vous entrez dans la zone d'une caméra, il passe au rouge et cette caméra apparaît sur la carte avec son cercle.">
+            <div class="app-map" id="app-map" role="img" aria-label="Écran de KAMTO : une carte centrée sur votre position, un point bleu entouré d'une onde radar. Le bandeau vert indique « Vous êtes hors périmètre ». Quand vous entrez dans le périmètre d'une caméra, il passe au rouge et cette caméra apparaît sur la carte avec son cercle.">
               <svg viewBox="0 0 100 216.7" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <g transform="rotate(-24 50 108)"><g id="world">
                   <rect x="-140" y="-160" width="400" height="560" fill="#F1EDE4"/>
@@ -378,9 +362,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
               </svg>
               <div class="banner" aria-hidden="true">
                 <span class="badge"><svg class="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="rec" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="12.5" height="11" rx="2.6" fill="currentColor"/><path d="M16.5 10.5l5-3v9l-5-3z" fill="currentColor"/></svg></span>
-                <span><b id="status-title">Aucune caméra à proximité</b><small id="status-detail">Vous êtes hors du périmètre des caméras connues</small></span>
+                <span><b id="status-title">Vous êtes hors périmètre</b><small id="status-detail">Aucune caméra connue à proximité</small></span>
               </div>
-              <div class="legend" aria-hidden="true"><div><i></i>Ma position</div><div class="cam"><i></i>Caméra qui vous filme</div></div>
+              <div class="legend" aria-hidden="true"><div><i></i>Ma position</div><div class="cam"><i></i>Caméra la plus proche</div></div>
               <div class="btns" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M20 4L4 11l7 2 2 7z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.3 1.5h3.4l.6 2.9 1.9.8 2.5-1.6 2.4 2.4-1.6 2.5.8 1.9 2.9.6v3.4l-2.9.6-.8 1.9 1.6 2.5-2.4 2.4-2.5-1.6-1.9.8-.6 2.9h-3.4l-.6-2.9-1.9-.8-2.5 1.6-2.4-2.4 1.6-2.5-.8-1.9-2.9-.6v-3.4l2.9-.6.8-1.9-1.6-2.5 2.4-2.4 2.5 1.6 1.9-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg></span></div>
             </div>
             <div class="island" aria-hidden="true"></div>
@@ -392,37 +376,30 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
                 <svg viewBox="0 0 27 12"><rect x="0.5" y="0.5" width="23" height="11" rx="3" fill="none" stroke="#000" opacity="0.4"/><rect x="2" y="2" width="17" height="8" rx="1.6" fill="#000"/><rect x="24.5" y="4" width="1.8" height="4" rx="0.9" fill="#000" opacity="0.4"/></svg>
               </span>
             </div>
-            <div class="notif" id="notif" aria-live="polite">
-              <span class="ico" aria-hidden="true"><svg><use href="#cam"/></svg></span>
-              <span class="txt">
-                <span class="head"><b>KAMTO</b><span>maintenant</span></span>
-                <span id="notif-body">Vous êtes dans la zone d'une caméra connue.</span>
-              </span>
-            </div>
             <div class="homebar" aria-hidden="true"></div>
           </div>
-          <div class="live-widget" id="live-widget" aria-hidden="true"><svg><use id="live-widget-cam" href="#cam-off"/></svg><span><b id="live-widget-label">Non observé</b><small id="live-widget-detail">Aucune caméra à proximité</small></span></div>
+          <div class="live-widget" id="live-widget" aria-hidden="true"><svg><use id="live-widget-cam" href="#cam-off"/></svg><span><b id="live-widget-label">Hors périmètre</b><small id="live-widget-detail">Aucune caméra connue à proximité</small></span></div>
         </div>
-        <figcaption>L'Activité en direct, sur l'écran verrouillé, passe au rouge quand vous entrez dans la zone d'une caméra, et au vert quand vous en sortez.</figcaption>
+        <figcaption>L'Activité en direct, sur l'écran verrouillé, passe au rouge quand vous entrez dans le périmètre d'une caméra, et au vert quand vous en sortez.</figcaption>
       </figure>
     </section>
 
     <div class="figures" role="list">
       <div class="figure" role="listitem"><b>+ de 70 000</b><span>caméras recensées en France</span></div>
-      <div class="figure" role="listitem"><b>50–150 m</b><span>de périmètre autour de chacune, au choix</span></div>
-      <div class="figure" role="listitem"><b>24 h/24</b><span>même app fermée, téléphone verrouillé</span></div>
+      <div class="figure" role="listitem"><b>75 m</b><span>de distance d'alerte, réglable sur 50, 75, 100 ou 150 m</span></div>
+      <div class="figure" role="listitem"><b>0</b><span>compte à créer, publicité ou mesure d'audience</span></div>
       <div class="figure" role="listitem"><b>5</b><span>langues : FR, EN, DE, ES, IT</span></div>
     </div>
 
     <section class="block" id="fonctionnement">
       <div class="block-head">
         <h2>Comment ça marche</h2>
-        <p>On croise des dizaines de caméras par jour sans les voir. KAMTO connaît leur emplacement et vous prévient quand vous entrez dans leur zone.</p>
+        <p>KAMTO compare votre position à l'emplacement des caméras recensées, et vous prévient quand vous entrez dans le périmètre de l'une d'elles.</p>
       </div>
       <ol class="steps">
         <li>
-          <h3>KAMTO connaît les caméras</h3>
-          <p>Plus de 70 000 caméras recensées en France, chacune avec un périmètre de 50 à 150 m (75 m par défaut). L'app ne charge que celles qui sont autour de vous, et n'affiche que celle qui vous filme.</p>
+          <h3>Des caméras recensées</h3>
+          <p>Plus de 70 000 caméras recensées en France, issues de données ouvertes. La liste n'est pas complète. Autour de chacune, un périmètre de 75 m, réglable sur 50, 100 ou 150 m. KAMTO connaît la distance, pas l'orientation de la caméra.</p>
         </li>
         <li>
           <h3>Votre téléphone veille</h3>
@@ -430,7 +407,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         </li>
         <li>
           <h3>Vous êtes prévenu</h3>
-          <p>En entrant dans la zone d'une caméra, l'Activité en direct passe au rouge sur l'écran verrouillé et une notification s'affiche. En sortant, elle repasse au vert et une autre notification vous le dit.</p>
+          <p>En entrant dans le périmètre d'une caméra, l'Activité en direct passe au rouge sur l'écran verrouillé et une notification s'affiche. En sortant, elle repasse au vert et une autre notification vous le dit. L'alerte peut arriver avec un peu de retard, car c'est iOS qui réveille l'app.</p>
         </li>
       </ol>
     </section>
@@ -440,24 +417,24 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div class="widget-copy">
           <p class="label">Activité en direct</p>
           <h2>Rouge ou vert, sans déverrouiller</h2>
-          <p>Un bandeau KAMTO reste sur l'écran verrouillé et dans la Dynamic Island. Il passe au rouge quand vous entrez dans la zone d'une caméra connue, et au vert quand vous en sortez, même app fermée.</p>
-          <p>Il s'affiche quand vous ouvrez KAMTO. iOS l'arrête au bout de quelques heures : rouvrez l'app pour le faire revenir. Les notifications, elles, continuent.</p>
+          <p>Un bandeau KAMTO s'affiche sur l'écran verrouillé, et dans la Dynamic Island des iPhone qui en ont une. Il passe au rouge quand vous entrez dans le périmètre d'une caméra connue, et au vert quand vous en sortez, même app fermée.</p>
+          <p>Il apparaît quand vous ouvrez KAMTO. iOS l'arrête au bout de quelques heures : rouvrez l'app pour le faire revenir. Les notifications, elles, continuent.</p>
           <p>Il demande la localisation « Toujours » et se désactive dans les réglages de KAMTO.</p>
         </div>
         <div class="locks">
           <figure class="lock">
             <div class="lock-screen" aria-hidden="true"><div class="lock-in act">
               <div class="time">9:41</div>
-              <div class="activity in"><svg><use href="#cam"/></svg><span><b>Observé</b><small>Une caméra peut vous filmer</small></span><i>KAMTO<br>9:41</i></div>
+              <div class="activity in"><svg><use href="#cam"/></svg><span><b>Dans un périmètre</b><small>Une caméra connue est proche</small></span><i>KAMTO<br>9:41</i></div>
             </div></div>
-            <figcaption>En entrant dans la zone d'une caméra</figcaption>
+            <figcaption>En entrant dans le périmètre d'une caméra</figcaption>
           </figure>
           <figure class="lock">
             <div class="lock-screen" aria-hidden="true"><div class="lock-in act">
               <div class="time">9:41</div>
-              <div class="activity out"><svg><use href="#cam-off"/></svg><span><b>Non observé</b><small>Aucune caméra à proximité</small></span><i>KAMTO<br>9:41</i></div>
+              <div class="activity out"><svg><use href="#cam-off"/></svg><span><b>Hors périmètre</b><small>Aucune caméra connue à proximité</small></span><i>KAMTO<br>9:41</i></div>
             </div></div>
-            <figcaption>En sortant de la zone</figcaption>
+            <figcaption>En sortant du périmètre</figcaption>
           </figure>
         </div>
       </div>
@@ -466,44 +443,44 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <section class="block" id="widget">
       <div class="widget-row">
         <div class="widgets" aria-label="Aperçu du widget dans ses deux états">
-          <div class="widget in"><svg aria-hidden="true"><use href="#cam"/></svg><span>Observé</span></div>
-          <div class="widget out"><svg aria-hidden="true"><use href="#cam"/></svg><span>Non observé</span></div>
+          <div class="widget in"><svg aria-hidden="true"><use href="#cam"/></svg><span>Dans un périmètre</span></div>
+          <div class="widget out"><svg aria-hidden="true"><use href="#cam"/></svg><span>Hors périmètre</span></div>
         </div>
         <div class="widget-copy">
           <p class="label">Widgets · Écran d'accueil</p>
           <h2>Un rappel sur l'écran d'accueil</h2>
-          <p>La caméra du widget KAMTO devient rouge quand vous êtes à moins de 75 m d'une caméra connue (distance réglable), et verte le reste du temps.</p>
-          <p>iOS décide du moment où les widgets se mettent à jour : ils peuvent donc avoir du retard. Ils se mettent aussi à jour quand vous ouvrez KAMTO. Pour être prévenu à l'entrée d'une zone, comptez sur l'Activité en direct et la notification.</p>
+          <p>La caméra du widget KAMTO devient rouge quand vous êtes à moins de 75 m d'une caméra connue (distance réglable), et verte sinon. Il existe en trois tailles, et s'affiche aussi en mode En veille.</p>
+          <p>iOS décide du moment où les widgets se mettent à jour : ils peuvent donc avoir du retard. Ils se mettent aussi à jour quand vous ouvrez KAMTO. Pour être prévenu à l'entrée d'un périmètre, comptez sur l'Activité en direct et la notification.</p>
         </div>
       </div>
       <div class="lock-row" id="ecran-verrouille">
         <div class="widget-copy">
           <p class="label">Widgets · Écran verrouillé</p>
           <h2>Aussi en petit format</h2>
-          <p>Les widgets s'ajoutent aussi à l'écran verrouillé de votre iPhone, avec le même délai possible. iOS y affiche les widgets d'une seule teinte, alors c'est la forme qui répond : caméra pleine, vous êtes observé ; caméra barrée, vous ne l'êtes pas.</p>
+          <p>Les widgets s'ajoutent aussi à l'écran verrouillé de votre iPhone, avec le même délai possible. iOS y affiche les widgets d'une seule teinte, alors c'est la forme qui répond : caméra pleine, vous êtes dans un périmètre ; caméra barrée, vous êtes hors périmètre.</p>
           <ul class="formats">
             <li><b>Rond</b> : la caméra seule.</li>
             <li><b>Rectangle</b> : la caméra, l'état et une courte explication.</li>
             <li><b>Ligne de texte</b> : l'état, juste au-dessus de l'heure.</li>
           </ul>
-          <p>Pour l'ajouter : appuyez longuement sur l'écran verrouillé, puis touchez Personnaliser, Écran verrouillé, la zone des widgets, et KAMTO.</p>
+          <p>Pour l'ajouter : appuyez longuement sur l'écran verrouillé, touchez Personnaliser, puis Ajouter le widget, et choisissez KAMTO. Pour la ligne de texte, touchez la date, puis choisissez KAMTO.</p>
         </div>
         <div class="locks">
           <figure class="lock">
             <div class="lock-screen" aria-hidden="true"><div class="lock-in">
-              <div class="inline">Dim. 27 <svg><use href="#cam"/></svg>KAMTO · Observé</div>
+              <div class="inline">Dim. 27 <svg><use href="#cam"/></svg>KAMTO · Dans un périmètre</div>
               <div class="time">9:41</div>
-              <div class="slots"><div class="rect"><svg><use href="#cam"/></svg><span><b>Observé</b><small>Une caméra peut vous filmer</small></span></div><div class="circ"><svg><use href="#cam"/></svg></div></div>
+              <div class="slots"><div class="rect"><svg><use href="#cam"/></svg><span><b>Dans un périmètre</b><small>Une caméra connue est proche</small></span></div><div class="circ"><svg><use href="#cam"/></svg></div></div>
             </div></div>
-            <figcaption>Observé : caméra pleine</figcaption>
+            <figcaption>Dans un périmètre : caméra pleine</figcaption>
           </figure>
           <figure class="lock">
             <div class="lock-screen" aria-hidden="true"><div class="lock-in">
-              <div class="inline">Dim. 27 <svg><use href="#cam-off"/></svg>KAMTO · Non observé</div>
+              <div class="inline">Dim. 27 <svg><use href="#cam-off"/></svg>KAMTO · Hors périmètre</div>
               <div class="time">9:41</div>
-              <div class="slots"><div class="rect"><svg><use href="#cam-off"/></svg><span><b>Non observé</b><small>Aucune caméra à proximité</small></span></div><div class="circ"><svg><use href="#cam-off"/></svg></div></div>
+              <div class="slots"><div class="rect"><svg><use href="#cam-off"/></svg><span><b>Hors périmètre</b><small>Aucune caméra connue à proximité</small></span></div><div class="circ"><svg><use href="#cam-off"/></svg></div></div>
             </div></div>
-            <figcaption>Non observé : caméra barrée</figcaption>
+            <figcaption>Hors périmètre : caméra barrée</figcaption>
           </figure>
         </div>
       </div>
@@ -513,13 +490,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <section class="block" id="fonctions">
       <div class="block-head">
         <h2>Ce que fait l'app</h2>
-        <p>Une seule question, une réponse claire : est-ce qu'une caméra vous filme en ce moment ?</p>
+        <p>Une seule question, une réponse claire : êtes-vous dans le périmètre d'une caméra connue ?</p>
       </div>
       <div class="features">
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
           <h3>Alertes en arrière-plan</h3>
-          <p>Une notification quand vous entrez dans la zone d'une caméra ou en sortez, même téléphone verrouillé.</p>
+          <p>Une notification sans son quand vous entrez dans le périmètre d'une caméra ou en sortez, même téléphone verrouillé, avec la localisation « Toujours ».</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
@@ -533,8 +510,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 5 9 7a9.6 9.6 0 0 1-2.3 3.3M6.2 6.2C4 7.7 3 10.6 3 12c0 2 4 7 9 7a9.3 9.3 0 0 0 4.4-1.1"/></svg>
-          <h3>Seulement la caméra qui vous filme</h3>
-          <p>Quand vous êtes filmé, KAMTO affiche la caméra concernée. Il n'y a pas de carte de toutes les caméras : l'app ne sert pas à les repérer ni à les éviter.</p>
+          <h3>Seulement la caméra près de vous</h3>
+          <p>Quand vous êtes dans le périmètre d'une caméra, KAMTO affiche la plus proche. Il n'y a pas de carte de toutes les caméras : l'app ne sert pas à les repérer ni à les éviter.</p>
         </div>
       </div>
     </section>
@@ -547,7 +524,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
     <section class="closing">
       <h2>KAMTO</h2>
-      <p>Bientôt disponible sur iPhone, en France.</p>
+      <p>Bientôt disponible sur iPhone (iOS 17 ou plus récent), en France.</p>
       <span class="soon">Bientôt sur l'App Store</span>
     </section>
   </main>
@@ -561,28 +538,22 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 <script>
 (() => {
-  // Zone status → app screen + notification + Live Activity, like LocationService.
+  // Zone status → app screen + Live Activity, like LocationService.
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const app = document.getElementById("app-map");
   const title = document.getElementById("status-title"), detail = document.getElementById("status-detail");
-  const notif = document.getElementById("notif"), notifBody = document.getElementById("notif-body");
   const widget = document.getElementById("live-widget"), widgetLabel = document.getElementById("live-widget-label");
-  let inZone = null, hideTimer = 0;
-  function setZone(z, announce) {
+  let inZone = null;
+  function setZone(z) {
     if (z === inZone) return;
     inZone = z;
     app.classList.toggle("in", z);
     widget.classList.toggle("in", z);
-    widgetLabel.textContent = z ? "Observé" : "Non observé";
-    document.getElementById("live-widget-detail").textContent = z ? "Une caméra peut vous filmer" : "Aucune caméra à proximité";
+    widgetLabel.textContent = z ? "Dans un périmètre" : "Hors périmètre";
+    document.getElementById("live-widget-detail").textContent = z ? "Une caméra connue est proche" : "Aucune caméra connue à proximité";
     document.getElementById("live-widget-cam").setAttribute("href", z ? "#cam" : "#cam-off");
-    title.textContent = z ? "Vous êtes dans la zone d'une caméra" : "Aucune caméra à proximité";
-    detail.textContent = z ? "Vous êtes probablement filmé en ce moment" : "Vous êtes hors du périmètre des caméras connues";
-    if (!announce) return;
-    notifBody.textContent = z ? "Vous êtes dans la zone d'une caméra connue." : "Vous n'êtes plus dans la zone d'une caméra connue.";
-    notif.classList.add("show");
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => notif.classList.remove("show"), 1700);
+    title.textContent = z ? "Vous êtes dans le périmètre d'une caméra" : "Vous êtes hors périmètre";
+    detail.textContent = z ? "Une caméra connue est proche" : "Aucune caméra connue à proximité";
   }
 
   // A walk up and down an avenue: the map follows the user, and the zone is
@@ -591,23 +562,23 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   const cam = { x: 61, y: 108, r: 19 }, me = { x: 50, y: 108 };
   const reach = 48, passMs = 15000;
   let frame = 0, start = 0;
-  function walkTo(dy, announce) {
+  function walkTo(dy) {
     // Always true to scale: the user stays put, the streets slide under them.
     world.setAttribute("transform", `translate(0 ${(-dy).toFixed(2)})`);
-    setZone(Math.hypot(cam.x - me.x, cam.y - (me.y + dy)) <= cam.r, announce);
+    setZone(Math.hypot(cam.x - me.x, cam.y - (me.y + dy)) <= cam.r);
   }
   function step(now) {
     start ||= now;
     const t = ((now - start) / passMs) % 2;
-    walkTo(reach * (t < 1 ? 1 - 2 * t : 2 * t - 3), true);
+    walkTo(reach * (t < 1 ? 1 - 2 * t : 2 * t - 3));
     frame = requestAnimationFrame(step);
   }
   function render() {
     cancelAnimationFrame(frame);
     start = 0;
     // Still frame: inside a camera zone, Live Activity red.
-    if (reduce.matches) walkTo(6, false);
-    else { walkTo(reach, false); frame = requestAnimationFrame(step); }
+    if (reduce.matches) walkTo(6);
+    else { walkTo(reach); frame = requestAnimationFrame(step); }
   }
   reduce.addEventListener("change", render);
   render();
